@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atención Sanitaria - Evaluaciones - APSD</title>
+    <style>
+        :root {
+            --bg-board: #2b3a32;
+            --board-frame: #4a3525;
+            --text-chalk: #f4f4f0;
+            --postit-blue: #a0c4ff;
+            --postit-mint: #b9fbc0;
+            --text-dark: #2b2b2b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #1e1e1e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .board-container {
+            width: 100%;
+            max-width: 1100px;
+            background-color: var(--bg-board);
+            border: 12px solid var(--board-frame);
+            border-radius: 16px;
+            padding: 35px 30px;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5), 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        header {
+            border-bottom: 2px dashed rgba(255,255,255,0.2);
+            padding-bottom: 18px;
+        }
+
+        header h1 {
+            color: var(--text-chalk);
+            font-size: 2.3em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            color: #d6ddd8;
+            font-size: 1em;
+            margin-top: 6px;
+        }
+
+        .eval-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            padding: 8px 0;
+        }
+
+        .eval-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            color: var(--text-dark);
+            padding: 28px 24px;
+            min-height: 195px;
+            border-radius: 3px 3px 3px 16px;
+            box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            gap: 16px;
+        }
+
+        .eval-card:nth-child(odd) { transform: rotate(-1deg); }
+        .eval-card:nth-child(even) { transform: rotate(1deg); }
+
+        .eval-card:hover {
+            transform: scale(1.03) rotate(0deg);
+            box-shadow: 6px 10px 22px rgba(0, 0, 0, 0.45);
+        }
+
+        .eval-1 {
+            background-color: var(--postit-blue);
+        }
+
+        .eval-2 {
+            background-color: var(--postit-mint);
+        }
+
+        .eval-card h2 {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .eval-card p {
+            font-size: 0.95em;
+            line-height: 1.45;
+            opacity: 0.9;
+        }
+
+        .eval-cta {
+            font-weight: 700;
+            font-size: 0.95em;
+        }
+
+        .back-nav {
+            margin-top: 4px;
+        }
+
+        .back-btn {
+            color: var(--text-chalk);
+            text-decoration: none;
+            font-size: 0.95em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.88;
+            transition: opacity 0.2s;
+        }
+
+        .back-btn:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .board-container {
+                border-width: 6px;
+                padding: 20px 15px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .eval-card {
+                min-height: 160px;
+                padding: 22px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="board-container">
+        <header>
+            <h1>Atención Sanitaria</h1>
+            <p>Selecciona la evaluación a la que deseas acceder</p>
+        </header>
+
+        <section class="eval-grid" aria-label="Evaluaciones de Atención Sanitaria">
+            <a href="atencion-sanitaria.html" class="eval-card eval-1">
+                <div>
+                    <h2>Evaluación 1</h2>
+                    <p>Teoría, temas prácticos, información de apoyo y test de la primera evaluación.</p>
+                </div>
+                <span class="eval-cta">Acceder a Evaluación 1 &rarr;</span>
+            </a>
+
+            <a href="atencion-sanitaria-2eva.html" class="eval-card eval-2">
+                <div>
+                    <h2>Evaluación 2</h2>
+                    <p>Contenidos teóricos, temas prácticos, recursos de apoyo y test de la segunda evaluación.</p>
+                </div>
+                <span class="eval-cta">Acceder a Evaluación 2 &rarr;</span>
+            </a>
+        </section>
+
+        <div class="back-nav">
+            <a href="../index.html" class="back-btn">&larr; Volver a la pizarra principal</a>
+        </div>
+    </main>
+
+</body>
+</html>
