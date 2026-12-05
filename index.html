@@ -39,6 +39,7 @@
             align-items: center;
             min-height: 100vh;
             padding: 18px;
+            overflow-x: hidden;
         }
 
         /* --- MODAL DE CONTRASEÑA --- */
@@ -116,6 +117,7 @@
         .corkboard-container {
             width: 100%;
             max-width: 1160px;
+            min-width: 0;
             background-color: #b88b5a;
             background-image:
                 radial-gradient(rgba(82, 50, 22, 0.24) 1.2px, transparent 1.2px),
@@ -273,6 +275,8 @@
 
         /* --- CALENDARIO INFERIOR --- */
         .calendar-panel {
+            width: 100%;
+            min-width: 0;
             background: rgba(255, 250, 240, 0.97);
             color: var(--text-dark);
             border-radius: 14px;
@@ -327,6 +331,7 @@
         .legend-swatch {
             width: 18px;
             height: 18px;
+            flex-shrink: 0;
             border-radius: 6px;
             display: inline-block;
         }
@@ -349,13 +354,16 @@
 
         .calendar-weekdays,
         .calendar-days {
+            width: 100%;
+            min-width: 0;
             display: grid;
-            grid-template-columns: repeat(7, 1fr);
+            grid-template-columns: repeat(7, minmax(0, 1fr));
             gap: 10px;
             text-align: center;
         }
 
         .weekday-label {
+            min-width: 0;
             font-weight: 800;
             font-size: 0.85em;
             color: #5c4b3b;
@@ -364,6 +372,7 @@
         }
 
         .day-cell {
+            min-width: 0;
             min-height: 70px;
             background: #faf7f2;
             border: 1px solid #e5dfd5;
@@ -391,12 +400,14 @@
         }
 
         .day-label {
+            width: 100%;
             font-size: 0.7em;
             font-weight: 700;
             line-height: 1.15;
             text-align: center;
             position: relative;
             z-index: 2;
+            overflow-wrap: anywhere;
         }
 
         .day-cell.is-holiday {
@@ -414,8 +425,8 @@
         /* Pieza gruesa de plástico translúcido en 3D que rodea el día actual */
         .plastic-marker {
             position: absolute;
-            inset: -6px;
-            border-radius: 16px;
+            inset: -5px;
+            border-radius: 15px;
             pointer-events: none;
             z-index: 3;
             background: linear-gradient(
@@ -438,16 +449,16 @@
         .plastic-marker::before {
             content: "HOY";
             position: absolute;
-            top: -12px;
-            right: 6px;
+            top: -11px;
+            right: 4px;
             background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
             color: #ffffff;
-            font-size: 0.64em;
+            font-size: 0.62em;
             font-weight: 800;
-            letter-spacing: 0.05em;
-            padding: 2px 7px;
+            letter-spacing: 0.04em;
+            padding: 1px 6px;
             border-radius: 999px;
-            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
             box-shadow: 0 3px 6px rgba(0, 0, 0, 0.32);
         }
 
@@ -456,13 +467,13 @@
                 transform: translate(0px, 0px) rotate(0deg) scale(1);
             }
             25% {
-                transform: translate(2.5px, -2px) rotate(1.4deg) scale(1.025);
+                transform: translate(1.5px, -1.5px) rotate(1deg) scale(1.015);
             }
             50% {
-                transform: translate(0px, 1.5px) rotate(-1deg) scale(0.99);
+                transform: translate(0px, 1px) rotate(-0.8deg) scale(0.995);
             }
             75% {
-                transform: translate(-2.5px, -1px) rotate(1.1deg) scale(1.02);
+                transform: translate(-1.5px, -1px) rotate(0.8deg) scale(1.01);
             }
         }
 
@@ -473,43 +484,106 @@
         }
 
         @media (max-width: 680px) {
+            body {
+                padding: 8px;
+            }
+
             .corkboard-container {
-                border-width: 8px;
-                padding: 18px 12px;
+                border-width: 6px;
+                border-radius: 14px;
+                padding: 14px 10px;
+                gap: 16px;
+            }
+
+            header {
+                padding: 14px 12px;
             }
 
             header h1 {
-                font-size: 1.45em;
+                font-size: 1.3em;
+                margin-bottom: 10px;
+            }
+
+            .notice-banner {
+                font-size: 0.8em;
+                padding: 8px 10px;
             }
 
             .subjects-grid {
-                grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-                gap: 14px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
             }
 
             .postit {
-                min-height: 116px;
-                font-size: 0.94em;
-                padding: 18px 10px;
+                min-height: 108px;
+                font-size: 0.88em;
+                padding: 18px 8px 14px;
+            }
+
+            .calendar-panel {
+                padding: 12px 8px;
+                border-radius: 12px;
+                gap: 10px;
+            }
+
+            .calendar-header h2 {
+                font-size: 1em;
+            }
+
+            .today-indicator-badge {
+                font-size: 0.78em;
+                padding: 5px 10px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .calendar-legend {
+                gap: 8px 12px;
+                font-size: 0.75em;
             }
 
             .calendar-weekdays,
             .calendar-days {
-                gap: 6px;
+                gap: 3px;
+            }
+
+            .weekday-label {
+                font-size: 0.68em;
+                padding: 4px 0;
             }
 
             .day-cell {
-                min-height: 58px;
-                padding: 5px 3px;
+                min-height: 50px;
+                border-radius: 8px;
+                padding: 5px 2px 3px;
+                gap: 2px;
+            }
+
+            .day-number {
+                font-size: 0.82em;
             }
 
             .day-label {
-                font-size: 0.64em;
+                font-size: 0.54em;
+                line-height: 1.08;
+                letter-spacing: -0.02em;
             }
 
             .plastic-marker {
-                inset: -4px;
+                inset: -3px;
+                border-radius: 11px;
                 border-width: 4px;
+            }
+
+            .plastic-marker::before {
+                top: -8px;
+                right: 1px;
+                font-size: 0.5em;
+                padding: 1px 4px;
+            }
+
+            .calendar-note {
+                font-size: 0.74em;
             }
         }
     </style>
