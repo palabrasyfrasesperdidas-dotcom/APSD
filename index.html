@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APSD - Espacio Educativo</title>
+    <title>APSD - Atención a Personas en situación de dependencia 2026-2027</title>
     <style>
-        /* Variables de color y tonos pastel */
         :root {
-            --bg-board: #2b3a32; /* Fondo estilo pizarra digital */
             --board-frame: #4a3525;
-            --text-chalk: #f4f4f0;
+            --board-frame-light: #634832;
+            --text-chalk: #f7f5ef;
             --postit-yellow: #fff3a8;
             --postit-pink: #ffc6ff;
             --postit-blue: #a0c4ff;
@@ -18,7 +17,11 @@
             --postit-purple: #e7c6ff;
             --postit-mint: #b9fbc0;
             --postit-peach: #ffbc42;
-            --text-dark: #2b2b2b;
+            --text-dark: #252525;
+            --holiday-bg: #ffe0e0;
+            --holiday-border: #d9534f;
+            --today-bg: #fff3a8;
+            --today-border: #1f6feb;
         }
 
         * {
@@ -29,21 +32,20 @@
         }
 
         body {
-            background-color: #1e1e1e;
+            background-color: #1c1917;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 15px;
+            padding: 18px;
         }
 
         /* --- MODAL DE CONTRASEÑA --- */
         #auth-modal {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: rgba(0, 0, 0, 0.85);
             display: flex;
             justify-content: center;
@@ -56,20 +58,20 @@
             padding: 30px 25px;
             border-radius: 12px;
             text-align: center;
-            max-width: 380px;
-            width: 90%;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            max-width: 390px;
+            width: 92%;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
         }
 
         .auth-card h2 {
-            margin-bottom: 10px;
-            color: #333;
+            margin-bottom: 8px;
+            color: #2b2b2b;
         }
 
         .auth-card p {
             font-size: 0.9em;
             color: #666;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .auth-card input {
@@ -78,19 +80,19 @@
             font-size: 1em;
             border: 2px solid #ddd;
             border-radius: 6px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             outline: none;
             text-align: center;
         }
 
         .auth-card input:focus {
-            border-color: #2b3a32;
+            border-color: #4a3525;
         }
 
         .auth-card button {
             width: 100%;
             padding: 12px;
-            background-color: #2b3a32;
+            background-color: #4a3525;
             color: white;
             border: none;
             border-radius: 6px;
@@ -101,7 +103,7 @@
         }
 
         .auth-card button:hover {
-            background-color: #3d5247;
+            background-color: #634832;
         }
 
         .error-msg {
@@ -111,84 +113,166 @@
             display: none;
         }
 
-        /* --- PIZARRA DIGITAL MAIN --- */
-        .board-container {
+        /* --- TABLÓN DE CORCHO PRINCIPAL --- */
+        .corkboard-container {
             width: 100%;
-            max-width: 1100px;
-            background-color: var(--bg-board);
-            border: 12px solid var(--board-frame);
-            border-radius: 16px;
-            padding: 30px 20px;
-            box-shadow: inset 0 0 50px rgba(0,0,0,0.5), 0 10px 30px rgba(0,0,0,0.5);
-            display: none; /* Se muestra tras ingresar la contraseña */
+            max-width: 1160px;
+            /* Textura sintética de corcho mediante capas sutiles */
+            background-color: #b88b5a;
+            background-image:
+                radial-gradient(rgba(82, 50, 22, 0.22) 1.2px, transparent 1.2px),
+                radial-gradient(rgba(255, 238, 204, 0.18) 1px, transparent 1px),
+                linear-gradient(145deg, #c39665 0%, #b38452 55%, #a57746 100%);
+            background-size: 18px 18px, 27px 27px, 100% 100%;
+            background-position: 0 0, 9px 13px, 0 0;
+            border: 14px solid var(--board-frame);
+            outline: 3px solid var(--board-frame-light);
+            border-radius: 18px;
+            padding: 32px 26px;
+            box-shadow:
+                inset 0 0 55px rgba(45, 25, 10, 0.55),
+                0 16px 38px rgba(0, 0, 0, 0.55);
+            display: none;
             flex-direction: column;
-            gap: 25px;
+            gap: 26px;
         }
 
         /* Encabezado */
         header {
             text-align: center;
-            border-bottom: 2px dashed rgba(255,255,255,0.2);
-            padding-bottom: 20px;
+            background: rgba(36, 24, 14, 0.72);
+            border: 2px dashed rgba(255, 244, 220, 0.28);
+            border-radius: 14px;
+            padding: 20px 18px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+        }
+
+        .course-subtitle {
+            color: var(--postit-yellow);
+            font-size: 1.05em;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
         }
 
         header h1 {
             color: var(--text-chalk);
-            font-size: 2.8em;
+            font-size: 2.5em;
             letter-spacing: 2px;
-            margin-bottom: 10px;
-            font-weight: 700;
+            margin-bottom: 12px;
+            font-weight: 800;
         }
 
         .notice-banner {
-            background: rgba(255, 255, 255, 0.1);
-            color: #e0e0e0;
-            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #f4f2ec;
+            padding: 9px 16px;
             border-radius: 8px;
             font-size: 0.9em;
             display: inline-block;
             border-left: 4px solid var(--postit-yellow);
-            max-width: 800px;
+            max-width: 820px;
         }
 
-        /* Grid de Asignaturas (Post-its) */
+        /* Post-its motivadores diseminados */
+        .motto-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .motto-note {
+            background: var(--postit-yellow);
+            color: var(--text-dark);
+            padding: 10px 16px;
+            border-radius: 2px 2px 2px 12px;
+            font-size: 0.9em;
+            font-weight: 700;
+            box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.32);
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .motto-note::before {
+            content: "📌";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85em;
+        }
+
+        .motto-note:nth-child(1) { transform: rotate(-2deg); background: var(--postit-mint); }
+        .motto-note:nth-child(2) { transform: rotate(1.5deg); background: var(--postit-yellow); }
+        .motto-note:nth-child(3) { transform: rotate(-1.2deg); background: var(--postit-pink); }
+        .motto-note:nth-child(4) { transform: rotate(2deg); background: var(--postit-green); }
+
+        .motto-note:hover {
+            transform: scale(1.04) rotate(0deg);
+        }
+
+        /* Grid de Asignaturas */
+        .subjects-section-title {
+            color: #fff8eb;
+            background: rgba(36, 24, 14, 0.68);
+            display: inline-block;
+            align-self: flex-start;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 1.05em;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+        }
+
         .subjects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
             gap: 20px;
-            padding: 10px 0;
+            padding: 4px 0;
         }
 
-        /* Estilo Post-it */
         .postit {
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 25px 15px;
-            min-height: 140px;
+            padding: 24px 16px;
+            min-height: 138px;
             text-decoration: none;
             color: var(--text-dark);
-            font-weight: 600;
-            font-size: 1.1em;
+            font-weight: 700;
+            font-size: 1.06em;
             border-radius: 2px 2px 2px 15px;
-            box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.3);
+            box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.35);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             position: relative;
         }
 
+        .postit::before {
+            content: "";
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #c0392b;
+            box-shadow: inset -2px -2px 3px rgba(0,0,0,0.35), 1px 2px 3px rgba(0,0,0,0.35);
+            position: absolute;
+            top: 9px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
         .postit:hover {
             transform: scale(1.04) rotate(0deg) !important;
-            box-shadow: 5px 8px 18px rgba(0, 0, 0, 0.4);
+            box-shadow: 6px 10px 20px rgba(0, 0, 0, 0.45);
             z-index: 10;
         }
 
-        /* Rotaciones sutiles tipo post-it real */
         .postit:nth-child(odd) { transform: rotate(-1.5deg); }
         .postit:nth-child(even) { transform: rotate(1.5deg); }
-        .postit:nth-child(3n) { transform: rotate(-2.5deg); }
+        .postit:nth-child(3n) { transform: rotate(-2.2deg); }
 
-        /* Colores Pastel */
         .c-yellow { background-color: var(--postit-yellow); }
         .c-pink   { background-color: var(--postit-pink); }
         .c-blue   { background-color: var(--postit-blue); }
@@ -198,31 +282,179 @@
         .c-mint   { background-color: var(--postit-mint); }
         .c-peach  { background-color: var(--postit-peach); }
 
-        /* Adaptación MÓVIL / WAP */
-        @media (max-width: 600px) {
-            .board-container {
-                border-width: 6px;
-                padding: 15px 10px;
+        /* --- CALENDARIO INFERIOR --- */
+        .calendar-panel {
+            background: rgba(255, 250, 240, 0.96);
+            color: var(--text-dark);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .calendar-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #e2dcd0;
+            padding-bottom: 12px;
+        }
+
+        .calendar-header h2 {
+            font-size: 1.25em;
+            font-weight: 800;
+            color: #2b2118;
+        }
+
+        .today-indicator-badge {
+            background-color: #e8f1ff;
+            color: #16499a;
+            border: 1.5px solid #5b92e5;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.88em;
+            font-weight: 700;
+        }
+
+        .calendar-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.84em;
+            color: #4a433b;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .legend-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .swatch-today {
+            background: var(--today-bg);
+            border: 2px solid var(--today-border);
+        }
+
+        .swatch-holiday {
+            background: var(--holiday-bg);
+            border: 2px solid var(--holiday-border);
+        }
+
+        .calendar-weekdays,
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .weekday-label {
+            font-weight: 800;
+            font-size: 0.85em;
+            color: #5c4b3b;
+            padding: 6px 0;
+            text-transform: uppercase;
+        }
+
+        .day-cell {
+            min-height: 62px;
+            background: #faf7f2;
+            border: 1px solid #e5dfd5;
+            border-radius: 8px;
+            padding: 7px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 4px;
+            position: relative;
+        }
+
+        .day-cell.empty {
+            background: transparent;
+            border-color: transparent;
+        }
+
+        .day-number {
+            font-weight: 700;
+            font-size: 0.95em;
+        }
+
+        .day-label {
+            font-size: 0.72em;
+            font-weight: 700;
+            line-height: 1.15;
+            text-align: center;
+        }
+
+        .day-cell.is-holiday {
+            background-color: var(--holiday-bg);
+            border-color: var(--holiday-border);
+            color: #8f1d1d;
+        }
+
+        .day-cell.is-today {
+            background-color: var(--today-bg);
+            border: 2.5px solid var(--today-border);
+            box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.16);
+        }
+
+        .day-cell.is-today .day-number::after {
+            content: " · HOY";
+            font-size: 0.72em;
+            color: var(--today-border);
+            font-weight: 800;
+        }
+
+        .calendar-note {
+            font-size: 0.8em;
+            color: #6b6257;
+        }
+
+        @media (max-width: 680px) {
+            .corkboard-container {
+                border-width: 8px;
+                padding: 18px 12px;
             }
 
             header h1 {
-                font-size: 2em;
+                font-size: 1.9em;
             }
 
-            .notice-banner {
-                font-size: 0.8em;
-                padding: 8px 10px;
+            .course-subtitle {
+                font-size: 0.92em;
             }
 
             .subjects-grid {
-                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-                gap: 12px;
+                grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+                gap: 14px;
             }
 
             .postit {
-                min-height: 110px;
-                font-size: 0.95em;
-                padding: 15px 10px;
+                min-height: 112px;
+                font-size: 0.94em;
+                padding: 18px 10px;
+            }
+
+            .day-cell {
+                min-height: 52px;
+                padding: 5px 3px;
+            }
+
+            .day-label {
+                font-size: 0.65em;
             }
         }
     </style>
@@ -233,23 +465,34 @@
     <div id="auth-modal">
         <div class="auth-card">
             <h2>Acceso al Curso APSD</h2>
-            <p>Introduce la contraseña para ver las asignaturas</p>
+            <p>Atención a Personas en situación de dependencia 2026-2027</p>
             <input type="password" id="password-input" placeholder="Contraseña..." autofocus>
             <button onclick="validatePassword()">Entrar</button>
             <div id="error-msg" class="error-msg">Contraseña incorrecta. Inténtalo de nuevo.</div>
         </div>
     </div>
 
-    <!-- CONTENIDO PRINCIPAL: PIZARRA DIGITAL -->
-    <main class="board-container" id="board-content">
+    <!-- CONTENIDO PRINCIPAL: TABLÓN DE CORCHO -->
+    <main class="corkboard-container" id="board-content">
         <header>
+            <div class="course-subtitle">Atención a Personas en situación de dependencia 2026-2027</div>
             <h1>APSD</h1>
             <div class="notice-banner">
                 📌 <strong>Recordatorio:</strong> Todo el contenido es de apoyo, y no sustituye a los materiales didácticos.
             </div>
         </header>
 
-        <section class="subjects-grid">
+        <!-- POST-ITS MOTIVADORES -->
+        <section class="motto-strip" aria-label="Palabras y frases motivadoras">
+            <div class="motto-note">Empatía · Cuidar con dignidad</div>
+            <div class="motto-note">Cada paso suma en tu formación</div>
+            <div class="motto-note">Paciencia, escucha y vocación</div>
+            <div class="motto-note">Autonomía · Acompañar sin invadir</div>
+        </section>
+
+        <!-- ASIGNATURAS -->
+        <div class="subjects-section-title">📚 Módulos y asignaturas</div>
+        <section class="subjects-grid" aria-label="Asignaturas">
             <a href="asignaturas/apoyo-psicosocial.html" class="postit c-yellow">
                 Apoyo y atención psicosocial
             </a>
@@ -275,6 +518,39 @@
                 Destrezas sociales
             </a>
         </section>
+
+        <!-- CALENDARIO DE DICIEMBRE 2026 -->
+        <section class="calendar-panel" aria-label="Calendario de diciembre de 2026">
+            <div class="calendar-header">
+                <h2>📅 Diciembre 2026 · Calendario escolar (Zaragoza)</h2>
+                <div id="today-badge" class="today-indicator-badge">Cargando fecha actual...</div>
+            </div>
+
+            <div class="calendar-legend">
+                <span class="legend-item">
+                    <span class="legend-swatch swatch-today"></span> Día actual
+                </span>
+                <span class="legend-item">
+                    <span class="legend-swatch swatch-holiday"></span> Festivo / No lectivo
+                </span>
+            </div>
+
+            <div class="calendar-weekdays">
+                <div class="weekday-label">Lun</div>
+                <div class="weekday-label">Mar</div>
+                <div class="weekday-label">Mié</div>
+                <div class="weekday-label">Jue</div>
+                <div class="weekday-label">Vie</div>
+                <div class="weekday-label">Sáb</div>
+                <div class="weekday-label">Dom</div>
+            </div>
+
+            <div id="calendar-days" class="calendar-days"></div>
+
+            <p class="calendar-note">
+                * Festivos marcados por defecto: 8 de diciembre (Inmaculada Concepción) y 25 de diciembre (Natividad del Señor). Puedes ajustar en el código los festivos locales o días no lectivos de tu centro en Zaragoza.
+            </p>
+        </section>
     </main>
 
     <script>
@@ -293,20 +569,82 @@
             }
         }
 
-        // Permite presionar la tecla Enter en el input de contraseña
         document.getElementById('password-input').addEventListener('keypress', function (e) {
             if (e.key === 'Enter') {
                 validatePassword();
             }
         });
 
-        // Mantiene la sesión iniciada mientras no se cierre la pestaña del navegador
-        window.onload = function() {
+        window.addEventListener('DOMContentLoaded', function() {
             if (sessionStorage.getItem('apsd_authenticated') === 'true') {
                 document.getElementById('auth-modal').style.display = 'none';
                 document.getElementById('board-content').style.display = 'flex';
             }
-        };
+            renderDecember2026Calendar();
+        });
+
+        function renderDecember2026Calendar() {
+            const year = 2026;
+            const monthIndex = 11; // Diciembre (0-indexado)
+            const totalDays = 31;
+
+            // En JS: getDay() devuelve 0=Dom, 1=Lun... Convertimos para que Lunes=0 y Domingo=6
+            const firstDayJs = new Date(year, monthIndex, 1).getDay();
+            const startOffset = (firstDayJs + 6) % 7;
+
+            // Festivos configurables (día del mes: etiqueta)
+            const holidays = {
+                8: 'Inmaculada',
+                25: 'Navidad'
+            };
+
+            const now = new Date();
+            const isCurrentYearMonth = now.getFullYear() === year && now.getMonth() === monthIndex;
+            const todayDay = now.getDate();
+
+            const badge = document.getElementById('today-badge');
+            const formattedToday = now.toLocaleDateString('es-ES', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            badge.textContent = 'Hoy: ' + formattedToday.charAt(0).toUpperCase() + formattedToday.slice(1);
+
+            const container = document.getElementById('calendar-days');
+            container.innerHTML = '';
+
+            for (let i = 0; i < startOffset; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'day-cell empty';
+                container.appendChild(emptyCell);
+            }
+
+            for (let day = 1; day <= totalDays; day++) {
+                const cell = document.createElement('div');
+                cell.className = 'day-cell';
+
+                const isHoliday = Object.prototype.hasOwnProperty.call(holidays, day);
+                const isToday = isCurrentYearMonth && day === todayDay;
+
+                if (isHoliday) cell.classList.add('is-holiday');
+                if (isToday) cell.classList.add('is-today');
+
+                const numEl = document.createElement('span');
+                numEl.className = 'day-number';
+                numEl.textContent = day;
+                cell.appendChild(numEl);
+
+                if (isHoliday) {
+                    const labelEl = document.createElement('span');
+                    labelEl.className = 'day-label';
+                    labelEl.textContent = holidays[day];
+                    cell.appendChild(labelEl);
+                }
+
+                container.appendChild(cell);
+            }
+        }
     </script>
 </body>
 </html>
