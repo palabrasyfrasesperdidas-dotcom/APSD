@@ -20,8 +20,8 @@
             --text-dark: #252525;
             --holiday-bg: #ffe0e0;
             --holiday-border: #d9534f;
-            --today-bg: #fff3a8;
-            --today-border: #1f6feb;
+            --partial-holiday-bg: #fff0d6;
+            --partial-holiday-border: #d9822b;
         }
 
         * {
@@ -117,10 +117,9 @@
         .corkboard-container {
             width: 100%;
             max-width: 1160px;
-            /* Textura sintética de corcho mediante capas sutiles */
             background-color: #b88b5a;
             background-image:
-                radial-gradient(rgba(82, 50, 22, 0.22) 1.2px, transparent 1.2px),
+                radial-gradient(rgba(82, 50, 22, 0.24) 1.2px, transparent 1.2px),
                 radial-gradient(rgba(255, 238, 204, 0.18) 1px, transparent 1px),
                 linear-gradient(145deg, #c39665 0%, #b38452 55%, #a57746 100%);
             background-size: 18px 18px, 27px 27px, 100% 100%;
@@ -140,7 +139,7 @@
         /* Encabezado */
         header {
             text-align: center;
-            background: rgba(36, 24, 14, 0.72);
+            background: rgba(36, 24, 14, 0.74);
             border: 2px dashed rgba(255, 244, 220, 0.28);
             border-radius: 14px;
             padding: 20px 18px;
@@ -174,62 +173,77 @@
             max-width: 820px;
         }
 
-        /* Post-its motivadores diseminados */
+        /* Post-its motivadores en relieve 3D */
         .motto-strip {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 14px;
+            gap: 16px;
+            perspective: 900px;
         }
 
         .motto-note {
             background: var(--postit-yellow);
             color: var(--text-dark);
-            padding: 10px 16px;
-            border-radius: 2px 2px 2px 12px;
+            padding: 12px 18px;
+            border-radius: 4px 4px 16px 4px;
             font-size: 0.9em;
             font-weight: 700;
-            box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.32);
+            border-right: 4px solid rgba(0, 0, 0, 0.12);
+            border-bottom: 6px solid rgba(0, 0, 0, 0.18);
+            box-shadow:
+                0 10px 16px rgba(0, 0, 0, 0.34),
+                inset 0 2px 3px rgba(255, 255, 255, 0.65);
             position: relative;
-            transition: transform 0.2s ease;
+            transform-style: preserve-3d;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
         }
 
         .motto-note::before {
-            content: "📌";
+            content: "";
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #ff8a80, #c62828);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
             position: absolute;
-            top: -10px;
+            top: 5px;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 0.85em;
         }
 
-        .motto-note:nth-child(1) { transform: rotate(-2deg); background: var(--postit-mint); }
-        .motto-note:nth-child(2) { transform: rotate(1.5deg); background: var(--postit-yellow); }
-        .motto-note:nth-child(3) { transform: rotate(-1.2deg); background: var(--postit-pink); }
-        .motto-note:nth-child(4) { transform: rotate(2deg); background: var(--postit-green); }
+        .motto-note:nth-child(1) { transform: rotate(-2.5deg) translateZ(4px); background: linear-gradient(165deg, #d5ffe0 0%, var(--postit-mint) 100%); }
+        .motto-note:nth-child(2) { transform: rotate(2deg) translateZ(6px); background: linear-gradient(165deg, #fff8c4 0%, var(--postit-yellow) 100%); }
+        .motto-note:nth-child(3) { transform: rotate(-1.8deg) translateZ(5px); background: linear-gradient(165deg, #ffe0ff 0%, var(--postit-pink) 100%); }
+        .motto-note:nth-child(4) { transform: rotate(2.4deg) translateZ(4px); background: linear-gradient(165deg, #e3f7fc 0%, var(--postit-green) 100%); }
 
         .motto-note:hover {
-            transform: scale(1.04) rotate(0deg);
+            transform: translateY(-6px) scale(1.05) rotate(0deg) translateZ(16px);
+            box-shadow:
+                0 18px 26px rgba(0, 0, 0, 0.44),
+                inset 0 2px 4px rgba(255, 255, 255, 0.8);
+            z-index: 12;
         }
 
-        /* Grid de Asignaturas */
+        /* Grid de Asignaturas en relieve 3D */
         .subjects-section-title {
             color: #fff8eb;
-            background: rgba(36, 24, 14, 0.68);
+            background: rgba(36, 24, 14, 0.72);
             display: inline-block;
             align-self: flex-start;
             padding: 7px 14px;
             border-radius: 8px;
             font-size: 1.05em;
             font-weight: 700;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
         }
 
         .subjects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-            gap: 20px;
-            padding: 4px 0;
+            gap: 22px;
+            padding: 6px 0;
+            perspective: 1100px;
         }
 
         .postit {
@@ -238,57 +252,86 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 24px 16px;
-            min-height: 138px;
+            padding: 26px 18px;
+            min-height: 142px;
             text-decoration: none;
             color: var(--text-dark);
             font-weight: 700;
             font-size: 1.06em;
-            border-radius: 2px 2px 2px 15px;
-            box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.35);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 4px 4px 20px 4px;
+            border-right: 5px solid rgba(0, 0, 0, 0.13);
+            border-bottom: 8px solid rgba(0, 0, 0, 0.2);
+            box-shadow:
+                0 12px 20px rgba(0, 0, 0, 0.36),
+                0 3px 6px rgba(0, 0, 0, 0.22),
+                inset 0 2px 4px rgba(255, 255, 255, 0.65);
+            transform-style: preserve-3d;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
             position: relative;
         }
 
+        /* Pliegue sutil de esquina inferior derecha en 3D */
+        .postit::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 20px;
+            height: 20px;
+            border-bottom-right-radius: 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(0,0,0,0.16) 100%);
+            pointer-events: none;
+        }
+
+        /* Chincheta 3D superior */
         .postit::before {
             content: "";
-            width: 12px;
-            height: 12px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
-            background: #c0392b;
-            box-shadow: inset -2px -2px 3px rgba(0,0,0,0.35), 1px 2px 3px rgba(0,0,0,0.35);
+            background: radial-gradient(circle at 32% 30%, #ff9e80, #b71c1c 75%);
+            box-shadow:
+                0 3px 5px rgba(0, 0, 0, 0.45),
+                inset -2px -2px 3px rgba(0, 0, 0, 0.35);
             position: absolute;
             top: 9px;
             left: 50%;
-            transform: translateX(-50%);
+            transform: translateX(-50%) translateZ(8px);
         }
 
         .postit:hover {
-            transform: scale(1.04) rotate(0deg) !important;
-            box-shadow: 6px 10px 20px rgba(0, 0, 0, 0.45);
-            z-index: 10;
+            transform: translateY(-8px) scale(1.05) rotateX(4deg) rotate(0deg) translateZ(22px) !important;
+            box-shadow:
+                0 22px 30px rgba(0, 0, 0, 0.48),
+                0 6px 10px rgba(0, 0, 0, 0.28),
+                inset 0 2px 5px rgba(255, 255, 255, 0.85);
+            z-index: 15;
         }
 
-        .postit:nth-child(odd) { transform: rotate(-1.5deg); }
-        .postit:nth-child(even) { transform: rotate(1.5deg); }
-        .postit:nth-child(3n) { transform: rotate(-2.2deg); }
+        .postit:active {
+            transform: translateY(-2px) scale(1.01) translateZ(8px) !important;
+        }
 
-        .c-yellow { background-color: var(--postit-yellow); }
-        .c-pink   { background-color: var(--postit-pink); }
-        .c-blue   { background-color: var(--postit-blue); }
-        .c-green  { background-color: var(--postit-green); }
-        .c-orange { background-color: var(--postit-orange); }
-        .c-purple { background-color: var(--postit-purple); }
-        .c-mint   { background-color: var(--postit-mint); }
-        .c-peach  { background-color: var(--postit-peach); }
+        .postit:nth-child(odd) { transform: rotate(-1.8deg) translateZ(4px); }
+        .postit:nth-child(even) { transform: rotate(1.8deg) translateZ(6px); }
+        .postit:nth-child(3n) { transform: rotate(-2.4deg) translateZ(5px); }
+
+        .c-yellow { background: linear-gradient(160deg, #fff9c4 0%, var(--postit-yellow) 100%); }
+        .c-pink   { background: linear-gradient(160deg, #ffe0ff 0%, var(--postit-pink) 100%); }
+        .c-blue   { background: linear-gradient(160deg, #c7deff 0%, var(--postit-blue) 100%); }
+        .c-green  { background: linear-gradient(160deg, #e5f8fc 0%, var(--postit-green) 100%); }
+        .c-orange { background: linear-gradient(160deg, #ffe7c7 0%, var(--postit-orange) 100%); }
+        .c-purple { background: linear-gradient(160deg, #f3e0ff 0%, var(--postit-purple) 100%); }
+        .c-mint   { background: linear-gradient(160deg, #d7ffe0 0%, var(--postit-mint) 100%); }
+        .c-peach  { background: linear-gradient(160deg, #ffd175 0%, var(--postit-peach) 100%); }
 
         /* --- CALENDARIO INFERIOR --- */
         .calendar-panel {
-            background: rgba(255, 250, 240, 0.96);
+            background: rgba(255, 250, 240, 0.97);
             color: var(--text-dark);
             border-radius: 14px;
             padding: 20px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
             display: flex;
             flex-direction: column;
             gap: 14px;
@@ -323,7 +366,7 @@
         .calendar-legend {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 16px;
             font-size: 0.84em;
             color: #4a433b;
         }
@@ -331,25 +374,31 @@
         .legend-item {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             font-weight: 600;
         }
 
         .legend-swatch {
-            width: 14px;
-            height: 14px;
-            border-radius: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 5px;
             display: inline-block;
         }
 
-        .swatch-today {
-            background: var(--today-bg);
-            border: 2px solid var(--today-border);
+        .swatch-today-plastic {
+            background: linear-gradient(135deg, rgba(255,255,255,0.75), rgba(66,153,225,0.32));
+            border: 2px solid #2b6cb0;
+            box-shadow: 0 2px 5px rgba(43, 108, 176, 0.35);
         }
 
         .swatch-holiday {
             background: var(--holiday-bg);
             border: 2px solid var(--holiday-border);
+        }
+
+        .swatch-partial-holiday {
+            background: var(--partial-holiday-bg);
+            border: 2px solid var(--partial-holiday-border);
         }
 
         .calendar-weekdays,
@@ -369,10 +418,10 @@
         }
 
         .day-cell {
-            min-height: 62px;
+            min-height: 66px;
             background: #faf7f2;
             border: 1px solid #e5dfd5;
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 7px 6px;
             display: flex;
             flex-direction: column;
@@ -380,6 +429,7 @@
             justify-content: flex-start;
             gap: 4px;
             position: relative;
+            transition: transform 0.25s ease;
         }
 
         .day-cell.empty {
@@ -390,13 +440,17 @@
         .day-number {
             font-weight: 700;
             font-size: 0.95em;
+            position: relative;
+            z-index: 2;
         }
 
         .day-label {
-            font-size: 0.72em;
+            font-size: 0.7em;
             font-weight: 700;
             line-height: 1.15;
             text-align: center;
+            position: relative;
+            z-index: 2;
         }
 
         .day-cell.is-holiday {
@@ -405,22 +459,69 @@
             color: #8f1d1d;
         }
 
-        .day-cell.is-today {
-            background-color: var(--today-bg);
-            border: 2.5px solid var(--today-border);
-            box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.16);
+        .day-cell.is-partial-holiday {
+            background-color: var(--partial-holiday-bg);
+            border-color: var(--partial-holiday-border);
+            color: #7c470c;
         }
 
-        .day-cell.is-today .day-number::after {
-            content: " · HOY";
-            font-size: 0.72em;
-            color: var(--today-border);
+        /* Pieza de plástico translúcida y móvil que rodea el día actual */
+        .plastic-marker {
+            position: absolute;
+            inset: -4px;
+            border-radius: 13px;
+            pointer-events: none;
+            z-index: 3;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.52) 0%,
+                rgba(144, 205, 244, 0.24) 48%,
+                rgba(255, 255, 255, 0.14) 52%,
+                rgba(66, 153, 225, 0.28) 100%
+            );
+            border: 2.5px solid rgba(49, 130, 206, 0.85);
+            box-shadow:
+                0 6px 14px rgba(30, 64, 124, 0.28),
+                inset 0 2px 4px rgba(255, 255, 255, 0.85),
+                inset 0 -2px 4px rgba(49, 130, 206, 0.35);
+            backdrop-filter: blur(1px);
+            animation: plasticShift 3.6s ease-in-out infinite;
+        }
+
+        .plastic-marker::before {
+            content: "HOY";
+            position: absolute;
+            top: -9px;
+            right: 6px;
+            background: #2b6cb0;
+            color: #ffffff;
+            font-size: 0.62em;
             font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 1px 6px;
+            border-radius: 999px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+        }
+
+        @keyframes plasticShift {
+            0%, 100% {
+                transform: translate(0px, 0px) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translate(2px, -2px) rotate(1.2deg) scale(1.02);
+            }
+            50% {
+                transform: translate(0px, 1px) rotate(-0.8deg) scale(0.99);
+            }
+            75% {
+                transform: translate(-2px, -1px) rotate(0.9deg) scale(1.015);
+            }
         }
 
         .calendar-note {
             font-size: 0.8em;
             color: #6b6257;
+            line-height: 1.4;
         }
 
         @media (max-width: 680px) {
@@ -443,18 +544,18 @@
             }
 
             .postit {
-                min-height: 112px;
+                min-height: 116px;
                 font-size: 0.94em;
                 padding: 18px 10px;
             }
 
             .day-cell {
-                min-height: 52px;
+                min-height: 54px;
                 padding: 5px 3px;
             }
 
             .day-label {
-                font-size: 0.65em;
+                font-size: 0.64em;
             }
         }
     </style>
@@ -528,10 +629,13 @@
 
             <div class="calendar-legend">
                 <span class="legend-item">
-                    <span class="legend-swatch swatch-today"></span> Día actual
+                    <span class="legend-swatch swatch-today-plastic"></span> Día actual (pieza plástica)
                 </span>
                 <span class="legend-item">
-                    <span class="legend-swatch swatch-holiday"></span> Festivo / No lectivo
+                    <span class="legend-swatch swatch-holiday"></span> Festivo / No lectivo / Vacaciones
+                </span>
+                <span class="legend-item">
+                    <span class="legend-swatch swatch-partial-holiday"></span> Inicio vacaciones (desde la tarde)
                 </span>
             </div>
 
@@ -548,7 +652,7 @@
             <div id="calendar-days" class="calendar-days"></div>
 
             <p class="calendar-note">
-                * Festivos marcados por defecto: 8 de diciembre (Inmaculada Concepción) y 25 de diciembre (Natividad del Señor). Puedes ajustar en el código los festivos locales o días no lectivos de tu centro en Zaragoza.
+                * Calendario escolar de Zaragoza (diciembre 2026): <strong>7 de diciembre</strong> (no lectivo), <strong>8 de diciembre</strong> (Inmaculada Concepción) y <strong>vacaciones de Navidad</strong> desde la tarde del <strong>22 de diciembre</strong> hasta el <strong>6 de enero de 2027</strong>.
             </p>
         </section>
     </main>
@@ -588,14 +692,26 @@
             const monthIndex = 11; // Diciembre (0-indexado)
             const totalDays = 31;
 
-            // En JS: getDay() devuelve 0=Dom, 1=Lun... Convertimos para que Lunes=0 y Domingo=6
             const firstDayJs = new Date(year, monthIndex, 1).getDay();
             const startOffset = (firstDayJs + 6) % 7;
 
-            // Festivos configurables (día del mes: etiqueta)
-            const holidays = {
+            // Festivos y días no lectivos / vacaciones en Zaragoza (diciembre 2026)
+            const fullHolidays = {
+                7: 'No lectivo',
                 8: 'Inmaculada',
-                25: 'Navidad'
+                23: 'Vacaciones Navidad',
+                24: 'Vacaciones Navidad',
+                25: 'Navidad · Vacaciones',
+                26: 'Vacaciones Navidad',
+                27: 'Vacaciones Navidad',
+                28: 'Vacaciones Navidad',
+                29: 'Vacaciones Navidad',
+                30: 'Vacaciones Navidad',
+                31: 'Vacaciones Navidad'
+            };
+
+            const partialHolidays = {
+                22: 'Vacaciones (tarde)'
             };
 
             const now = new Date();
@@ -624,22 +740,35 @@
                 const cell = document.createElement('div');
                 cell.className = 'day-cell';
 
-                const isHoliday = Object.prototype.hasOwnProperty.call(holidays, day);
+                const isFullHoliday = Object.prototype.hasOwnProperty.call(fullHolidays, day);
+                const isPartialHoliday = Object.prototype.hasOwnProperty.call(partialHolidays, day);
                 const isToday = isCurrentYearMonth && day === todayDay;
 
-                if (isHoliday) cell.classList.add('is-holiday');
-                if (isToday) cell.classList.add('is-today');
+                if (isFullHoliday) cell.classList.add('is-holiday');
+                if (isPartialHoliday) cell.classList.add('is-partial-holiday');
 
                 const numEl = document.createElement('span');
                 numEl.className = 'day-number';
                 numEl.textContent = day;
                 cell.appendChild(numEl);
 
-                if (isHoliday) {
+                if (isFullHoliday) {
                     const labelEl = document.createElement('span');
                     labelEl.className = 'day-label';
-                    labelEl.textContent = holidays[day];
+                    labelEl.textContent = fullHolidays[day];
                     cell.appendChild(labelEl);
+                } else if (isPartialHoliday) {
+                    const labelEl = document.createElement('span');
+                    labelEl.className = 'day-label';
+                    labelEl.textContent = partialHolidays[day];
+                    cell.appendChild(labelEl);
+                }
+
+                if (isToday) {
+                    const plasticPiece = document.createElement('div');
+                    plasticPiece.className = 'plastic-marker';
+                    plasticPiece.setAttribute('aria-label', 'Día actual');
+                    cell.appendChild(plasticPiece);
                 }
 
                 container.appendChild(cell);
