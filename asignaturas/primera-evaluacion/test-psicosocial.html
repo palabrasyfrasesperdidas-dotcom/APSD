@@ -17,14 +17,12 @@
             --postit-pink: #ffc6ff;
             --text-dark: #2b2b2b;
         }
-
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
         }
-
         body {
             background-color: #1e1e1e;
             display: flex;
@@ -33,7 +31,6 @@
             min-height: 100vh;
             padding: 15px;
         }
-
         .board-container {
             width: 100%;
             max-width: 1000px;
@@ -47,21 +44,18 @@
             display: flex;
             flex-direction: column;
         }
-
         header h1 {
             font-size: 1.8em;
             margin-bottom: 5px;
             border-bottom: 2px dashed rgba(255,255,255,0.2);
             padding-bottom: 10px;
         }
-
         header p {
             font-size: 0.95em;
             opacity: 0.85;
             margin-top: 5px;
             margin-bottom: 20px;
         }
-
         /* Selector de Modelos (Pantalla Inicial) */
         .model-selector {
             display: grid;
@@ -69,7 +63,6 @@
             gap: 12px;
             margin: 20px 0;
         }
-
         .model-card {
             background-color: var(--postit-yellow);
             color: var(--text-dark);
@@ -82,17 +75,14 @@
             font-weight: bold;
             font-size: 1em;
         }
-
         .model-card:hover {
             transform: scale(1.03);
         }
-
         .model-card.b { background-color: var(--postit-blue); }
         .model-card.c { background-color: var(--postit-peach); }
         .model-card.d { background-color: var(--postit-mint); }
         .model-card.e { background-color: var(--postit-purple); }
         .model-card.f { background-color: var(--postit-pink); }
-
         /* Contenedor del Test */
         .quiz-body {
             overflow-y: auto;
@@ -100,7 +90,6 @@
             padding-right: 10px;
             margin-bottom: 15px;
         }
-
         .quiz-body::-webkit-scrollbar {
             width: 8px;
         }
@@ -108,7 +97,6 @@
             background: var(--board-frame);
             border-radius: 4px;
         }
-
         .question-box {
             background: rgba(255, 255, 255, 0.95);
             color: var(--text-dark);
@@ -117,19 +105,16 @@
             margin-bottom: 15px;
             box-shadow: 2px 4px 10px rgba(0,0,0,0.2);
         }
-
         .question-box h3 {
             font-size: 1em;
             margin-bottom: 12px;
             line-height: 1.4;
         }
-
         .options-list {
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
-
         .option-label {
             display: flex;
             align-items: flex-start;
@@ -140,11 +125,9 @@
             border-radius: 4px;
             transition: background 0.2s;
         }
-
         .option-label:hover {
             background: rgba(0,0,0,0.05);
         }
-
         /* Botones de Acción */
         .btn-action {
             background-color: var(--board-frame);
@@ -158,11 +141,9 @@
             align-self: flex-start;
             transition: opacity 0.2s;
         }
-
         .btn-action:hover {
             opacity: 0.85;
         }
-
         /* Resultados */
         .result-box {
             background: rgba(255, 255, 255, 0.95);
@@ -175,15 +156,15 @@
             flex-direction: column;
             gap: 15px;
         }
-
         .hidden {
             display: none !important;
         }
-
         .back-nav {
             margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
         }
-
         .back-btn {
             color: var(--text-chalk);
             text-decoration: none;
@@ -194,13 +175,11 @@
     </style>
 </head>
 <body>
-
     <main class="board-container">
         <header>
             <h1>Pon a prueba tus conocimientos</h1>
             <p id="subtitle">Selecciona el modelo de examen para comenzar la autoevaluación (Preguntas con penalización de 1/3 por fallo).</p>
         </header>
-
         <!-- PANTALLA 1: SELECCIÓN DE MODELO -->
         <div id="modelSelection" class="model-selector">
             <div class="model-card" onclick="cargarModelo('A')">📝 Modelo A<br><small style="font-weight:normal;opacity:0.8;">20 Preguntas</small></div>
@@ -210,25 +189,22 @@
             <div class="model-card e" onclick="cargarModelo('E')">📝 Modelo E<br><small style="font-weight:normal;opacity:0.8;">Colectivos</small></div>
             <div class="model-card f" onclick="cargarModelo('F')">📝 Modelo F<br><small style="font-weight:normal;opacity:0.8;">Test Práctico</small></div>
         </div>
-
         <!-- PANTALLA 2: DESARROLLO DEL TEST -->
         <div id="quizContainer" class="quiz-body hidden">
             <form id="testForm"></form>
             <button type="button" class="btn-action" onclick="corregirExamen()">📊 Finalizar y Corregir</button>
         </div>
-
         <!-- PANTALLA 3: RESULTADOS -->
         <div id="resultContainer" class="result-box hidden">
             <h2 id="scoreTitle"></h2>
             <p id="scoreDetails"></p>
             <button type="button" class="btn-action" style="align-self: center;" onclick="reiniciarSelector()">🔄 Elegir otro modelo</button>
         </div>
-
         <div class="back-nav">
-            <a href="apoyo-psicosocial.html" class="back-btn">&larr; Volver a la asignatura</a>
+            <a href="index.html" class="back-btn">&larr; Volver al contenido</a>
+            <a href="../apoyo-psicosocial.html" class="back-btn">&larr; Volver a evaluaciones</a>
         </div>
     </main>
-
     <script>
         // BASE DE DATOS DE LOS 6 MODELOS DE EXAMEN
         const examenesData = {
@@ -271,7 +247,7 @@
                 {q: "¿Cómo suele estructurarse una sesión tipo de entrenamiento en autonomía personal?", opts: ["Repaso de sesión anterior, presentación de objetivos, ejecución del entrenamiento y resumen con pautas para casa", "Examen teórico escrito, corrección de notas y simulacro de evacuación de incendios", "Evaluación médica general, prescripción farmacológica y descanso domiciliario", "Reunión plenaria de la junta directiva y aprobación de presupuestos anuales"], ans: 0},
                 {q: "¿Cómo actúa el profesional al adoptar el rol de 'instructor' en las primeras etapas?", opts: ["Proporcionando apoyos físicos directos sin mediar comunicación verbal", "Exponiendo verbalmente todos los aspectos motivacionales y procedimentales, pudiendo modelar la conducta deseada", "Limitándose a observar desde la distancia para no interferir en el proceso", "Gestionando exclusivamente los trámites burocráticos con la administración"], ans: 1},
                 {q: "¿Qué rol asume el profesional en la segunda etapa del programa de entrenamiento?", opts: ["Rol de coadyuvante, proporcionando apoyos, ayudas e indicaciones necesarias para el aprendizaje", "Rol de inspector encargado de evaluar el rendimiento laboral del usuario", "Rol de cuidador principal en régimen interno de 24 horas", "Rol de diseñador gráfico de pictogramas y señalética"], ans: 0},
-                {q: "¿Cómo interviene el profesional en la tercera etapa o rol de observador/supervisor?", opts: ["Dirigiendo de forma autoritaria cada movimiento que realiza la persona", "Corrigiendo las posibles desviaciones y verificando que la persona es capaz de realizar la actividad con aproximación a la conducta adecuada", "Sustituindo por completo al usuario en la ejecución de las tareas domésticas", "Realizando entrevistas clínicas de carácter psiquiátrico profundo"], ans: 1},
+                {q: "¿Cómo interviene el profesional en la tercera etapa o rol de observador/supervisor?", opts: ["Dirigiendo de forma autoritaria cada movimiento que realiza la persona", "Corrigiendo las posibles desviaciones y verificando que la persona es capaz de realizar la actividad con aproximación a la conducta adecuada", "Sustituyendo por completo al usuario en la ejecución de las tareas domésticas", "Realizando entrevistas clínicas de carácter psiquiátrico profundo"], ans: 1},
                 {q: "¿Qué tipo de entrevistas se establecen para completar el proceso una vez finalizado el programa principal?", opts: ["Entrevistas de seguimiento con la persona usuaria o su familia para verificar y reforzar la consolidación del hábito", "Entrevistas judiciales de mediación familiar por conflicto de intereses", "Entrevistas de selección de personal para puestos de asistente domiciliario", "Entrevistas de evaluación académica para la obtención del título profesional"], ans: 0},
                 {q: "¿Cuál es el objetivo principal de la técnica de intervención denominada 'Modelado'?", opts: ["Que el profesional actúe como modelo ejecutando la actividad de manera correcta para que el usuario la observe e imite", "Corregir de forma milimétrica las imprecisiones físicas mediante guías mecánicas", "Obligar al usuario a memorizar listas extensas de instrucciones verbales complejas", "Simular situaciones ficticias de estrés mediante juegos de rol avanzados"], ans: 0},
                 {q: "¿Qué se busca lograr mediante la técnica de 'Encadenamiento'?", opts: ["Descomponer una actividad compleja en tareas más sencillas para aprenderlas por partes y luego encadenarlas", "Reforzar económicamente cada uno de los logros obtenidos durante el mes", "Aislar al individuo de su entorno familiar para evitar interferencias conductuales", "Automatizar el diálogo interno de carácter autoinstructivo"], ans: 0}
@@ -301,7 +277,7 @@
             D: [
                 {q: "Supuesto 1: Juan, una persona en situación de dependencia, rechaza realizar su aseo matinal diario porque prefiere quedarse en la cama y discute con el auxiliar de ayuda a domicilio. ¿Cuál de las siguientes actuaciones profesionales iniciales se corresponde con la Fase 1 (Toma de conciencia)?", opts: ["Forzar físicamente al usuario a levantarse para cumplir el horario estipulado en el cronograma institucional.", "Dialogar con Juan para que asuma la importancia personal de mantener la higiene y entienda los beneficios de adquirir dicha rutina.", "Sustituir de forma definitiva la tarea de aseo por toallitas húmedas aplicadas íntegramente por el profesional.", "Aplicar un castigo retirando las actividades de ocio preferidas hasta que acepte obedecer las directrices."], ans: 1},
                 {q: "Supuesto 2: María presenta dificultades severas para organizar la preparación de sus comidas diarias en casa, olvidando apagar el fuego o planificar los ingredientes. Al diseñar la intervención en el Área de la vida en el hogar, ¿qué objetivo se ajusta mejor a los criterios de la unidad?", opts: ["Lograr que María adquiera autonomía en la cocina mediante una pauta estructurada de orden, limpieza y elaboración de platos sencillos.", "Trasladar a María de manera permanente a un centro residencial de máxima asistencia para evitar cualquier riesgo eléctrico.", "Delegar la elaboración exclusiva de los menús en sus vecinos del inmueble mediante un contrato de voluntariado.", "Eliminar por completo el uso de electrodomésticos en la vivienda para suprimir cualquier fuente de peligro potencial."], ans: 0},
-                {q: "Supuesto 3: Durante el entrenamiento de una persona mayor en el uso autónomo del transporte público (recurso comunitario), esta muestra gran ansiedad al subir al autobús. El terapeuta decides ensayar previamente la situación en el centro mediante simulación antes de realizar el trayecto real. ¿Qué técnica se está aplicando?", opts: ["La técnica de moldeado físico pasivo para corregir la postura corporal al sentarse en el asiento.", "La técnica de role playing, permitiendo ensayar la conducta y ganar seguridad en un entorno controlado.", "La técnica de autoinstrucción cognitiva basada exclusivamente en la lectura de normativas de tráfico.", "La técnica de encadenamiento secuencial inverso para memorizar los números de línea."], ans: 1},
+                {q: "Supuesto 3: Durante el entrenamiento de una persona mayor en el uso autónomo del transporte público (recurso comunitario), esta muestra gran ansiedad al subir al autobús. El terapeuta decide ensayar previamente la situación en el centro mediante simulación antes de realizar el trayecto real. ¿Qué técnica se está aplicando?", opts: ["La técnica de moldeado físico pasivo para corregir la postura corporal al sentarse en el asiento.", "La técnica de role playing, permitiendo ensayar la conducta y ganar seguridad en un entorno controlado.", "La técnica de autoinstrucción cognitiva basada exclusivamente en la lectura de normativas de tráfico.", "La técnica de encadenamiento secuencial inverso para memorizar los números de línea."], ans: 1},
                 {q: "Supuesto 4: Un usuario con discapacidad intelectual leve es capaz de vestirse solo, pero abrocha los botones de manera incorrecta, desalineando la camisa. Para rectificar esta imprecisión y guiar su ejecución hacia el resultado correcto, el profesional actúa corrigiendo los errores. ¿Cómo se denomina esta estrategia?", opts: ["Técnica de moldeado, enfocada en corregir imprecisiones y rectificar errores de ejecución.", "Técnica de refuerzo económico mediante incentivos salariales mensuales.", "Técnica de aislamiento conductual preventivo frente a estímulos visuales complejos.", "Técnica de instrucciones verbales sin apoyo demostrativo directo ni feedback."], ans: 0},
                 {q: "Supuesto 5: Carmen, usuaria de un centro de día, necesita aprender a realizar una compra compleja en el supermercado local (actividad instrumental). El equipo técnico descompone la tarea global en pasos más sencillos (hacer la lista, salir de casa, coger cesta, seleccionar productos, pagar). ¿Qué técnica de intervención metodológica se está utilizando?", opts: ["El encadenamiento, dividiendo la actividad compleja en partes más sencillas para facilitar el aprendizaje secuencial.", "El modelado estricto mediante la ejecución exclusiva por parte del terapeuta sin participación del usuario.", "La autoinstrucción mediante el diálogo interno automatizado y repetitivo.", "La sobreprotección familiar para impedir que gestione dinero en efectivo."], ans: 0},
                 {q: "Supuesto 6: En la fase de seguimiento de un programa de autonomía para el autocuidado, el profesional observa mediante una escala de ABVD que la frecuencia del baño autónomo ha disminuido notablemente. ¿Qué actuación procede realizar según los protocolos del programa?", opts: ["Ajustar los objetivos de intervención y analizar las posibles barreras o situaciones de riesgo detectadas en el entorno.", "Dar de baja definitiva al usuario del servicio por incumplimiento reiterado de las normas del centro.", "Sustituir el registro de observación por un sistema de vigilancia mediante cámaras en el baño.", "Incrementar la complejidad de las actividades pasando directamente al nivel de habilidades avanzadas."], ans: 0},
@@ -358,7 +334,7 @@
                 {q: "Al entrenar a un grupo de personas mayores en la toma de medicación, el terapeuta busca que la acción se convierta en una conducta aprendida que se ejecute de forma automática y sin apoyo externo. ¿Qué concepto describe esta meta?", opts: ["Una rutina de supervisión clínica.", "Un hábito de autonomía personal.", "Una habilidad en fase de aprendizaje.", "Un proceso de dependencia pasiva."], ans: 1},
                 {q: "Un TAPSD observa que un usuario con discapacidad física severa es incapaz de vestirse sin asistencia técnica, pero le anima a decidir qué camisa ponerse cada día. ¿Cómo se combinan aquí los conceptos de autonomía?", opts: ["Hay ausencia total de autonomía e independencia.", "Hay baja independencia física pero se fomenta la autodeterminación.", "Se ha completado con éxito la fase de automatización.", "Se trata de un hábito consolidado de autocuidado."], ans: 1},
                 {q: "¿Qué diferencia fundamental existe entre 'habilidad' y 'hábito' en el contexto de la intervención con personas en situación de dependencia?", opts: ["La habilidad es la capacidad para realizar una tarea, mientras que el hábito es la conducta aprendida que se ejecuta de forma automática.", "La habilidad requiere siempre asistencia personal y el hábito se realiza en instituciones.", "El hábito es una fase teórica previa y la habilidad es el resultado final del aislamiento.", "No existe diferencia técnica, ya que ambos términos son sinónimos en terapia ocupacional."], ans: 0},
-                {q: "Una persona con un trastorno mental leve es incapaz de organizar sus tareas diarias de forma espontánea, por lo que el equipo diseña una secuencia fija de horarios para levantarse, asearse y desayunar. ¿Qué se está utilizando para estructurar su día?", opts: ["Un proceso avanzado de autodeterminación.", "Una rutina orientada a facilitar el hábito.", "Una habilidad de autocuidado innata.", "Una medida de sobreprotección familiar."], ans: 1},
+                {q: "Una persona con un trastorno mental leve es incapaz de organizar sus tareas diarias de forma espontánea, por que el equipo diseña una secuencia fija de horarios para levantarse, asearse y desayunar. ¿Qué se está utilizando para estructurar su día?", opts: ["Un proceso avanzado de autodeterminación.", "Una rutina orientada a facilitar el hábito.", "Una habilidad de autocuidado innata.", "Una medida de sobreprotección familiar."], ans: 1},
                 {q: "¿Qué indicador práctico demuestra que un usuario con discapacidad intelectual ha superado la fase de 'aprendizaje' y ha entrado en la 'automatización' de una habilidad de cocina?", opts: ["Que comprende la importancia teórica de cocinar para su supervivencia.", "Que realiza la tarea de forma repetitiva y integrada en sus rutinas cotidianas.", "Que es capaz de decidir autónomamente el menú sin contar con nadie.", "Que ya no necesita ningún tipo de espacio físico adaptado en su hogar."], ans: 1},
                 {q: "Un centro residencial planifica las actividades de ocio de los residentes mayores sin consultarles, argumentando que así se evitan conflictos. ¿Qué principio básico de la autonomía personal se está vulnerando claramente?", opts: ["La independencia en el desplazamiento físico.", "La autodeterminación y la capacidad de elección.", "La rutina de sueño y descanso nocturno.", "El hábito higiénico del autocuidado."], ans: 1},
                 {q: "Cuando se afirma que una persona en situación de dependencia posee 'independencia' para realizar las actividades de la vida diaria, ¿a qué nos referimos exactamente en la práctica?", opts: ["A que es capaz de realizarlas sin la ayuda física ni material de otra persona.", "A que toma todas las decisiones financieras de su unidad familiar.", "A que cumple estrictamente con las rutinas impuestas por el centro de día.", "A que ha desarrollado habilidades académicas de cálculo avanzado."], ans: 0},
@@ -366,10 +342,8 @@
                 {q: "Si un TAPSD asume todas las tareas domésticas de una persona con discapacidad leve por el miedo a que se equivoque o sufra un pequeño percance, ¿qué consecuencia directa provoca en los conceptos clave del usuario?", opts: ["Fomenta de manera excelente la consolidación de sus hábitos saludables.", "Mejora notablemente su nivel de autodeterminación personal.", "Menoscaba y destruye su independencia y sus habilidades de autonomía.", "Acelera el paso de la fase de aprendizaje a la automatización."], ans: 2}
             ]
         };
-
         let modeloActualKey = '';
         let preguntasActuales = [];
-
         function cargarModelo(modeloKey) {
             modeloActualKey = modeloKey;
             let originalQuestions = examenesData[modeloKey];
@@ -378,18 +352,15 @@
                 let optionsWithIndex = p.opts.map((optText, index) => ({ text: optText, originalIndex: index }));
                 optionsWithIndex = shuffleArray(optionsWithIndex);
                 let newCorrectIndex = optionsWithIndex.findIndex(item => item.originalIndex === p.ans);
-
                 return {
                     q: p.q,
                     opts: optionsWithIndex.map(item => item.text),
                     ans: newCorrectIndex
                 };
             });
-
             preguntasActuales = shuffleArray(preguntasActuales);
             renderQuiz();
         }
-
         function shuffleArray(array) {
             let currentIndex = array.length, randomIndex;
             while (currentIndex !== 0) {
@@ -399,13 +370,11 @@
             }
             return array;
         }
-
         function renderQuiz() {
             document.getElementById('modelSelection').classList.add('hidden');
             document.getElementById('quizContainer').classList.remove('hidden');
             document.getElementById('resultContainer').classList.add('hidden');
             document.getElementById('subtitle').innerText = `Resolviendo Examen - Modelo ${modeloActualKey} (Preguntas y opciones barajadas aleatoriamente).`;
-
             let formHTML = '';
             preguntasActuales.forEach((p, qIndex) => {
                 formHTML += `<div class="question-box">
@@ -418,22 +387,17 @@
                         <span>${String.fromCharCode(65 + oIndex)}) ${opt}</span>
                     </label>`;
                 });
-
                 formHTML += `</div></div>`;
             });
-
             document.getElementById('testForm').innerHTML = formHTML;
             document.getElementById('quizContainer').scrollTop = 0;
         }
-
         function corregirExamen() {
             let puntosAcierto = 1.0;
             let penalizacionFallo = 1 / 3;
-
             let totalAciertos = 0;
             let totalErrores = 0;
             let totalBlanco = 0;
-
             preguntasActuales.forEach((p, qIndex) => {
                 let selected = document.querySelector(`input[name="q_${qIndex}"]:checked`);
                 if (!selected) {
@@ -447,11 +411,9 @@
                     }
                 }
             });
-
             let notaFinal = (totalAciertos * puntosAcierto) - (totalErrores * penalizacionFallo);
             if (notaFinal < 0) notaFinal = 0;
             let notaSobre10 = (notaFinal / preguntasActuales.length) * 10;
-
             document.getElementById('quizContainer').classList.add('hidden');
             document.getElementById('resultContainer').classList.remove('hidden');
             
@@ -465,7 +427,6 @@
             `;
             document.getElementById('subtitle').innerText = `Examen finalizado y corregido.`;
         }
-
         function reiniciarSelector() {
             document.getElementById('resultContainer').classList.add('hidden');
             document.getElementById('modelSelection').classList.remove('hidden');
