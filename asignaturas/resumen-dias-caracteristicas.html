@@ -11,6 +11,7 @@
             --text-chalk: #f4f4f0;
             --postit-yellow: #fff3a8;
             --postit-mint: #b9fbc0;
+            --postit-lavender: #e2d9f3;
             --text-dark: #2b2b2b;
         }
 
@@ -156,6 +157,19 @@
 
         .session-tag {
             background-color: var(--postit-mint);
+            color: var(--text-dark);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.85em;
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .activity-tag {
+            background-color: var(--postit-lavender);
             color: var(--text-dark);
             padding: 6px 12px;
             border-radius: 6px;
@@ -313,9 +327,9 @@
             <div class="doc-item">
                 <div class="doc-info">
                     <h3>Resumen del día 11 de diciembre (Viernes)</h3>
-                    <p>Documento de apuntes y resumen</p>
+                    <p>No ha habido clase</p>
                 </div>
-                <a href="11-diciembre.docx" class="download-btn" download>📥 Descargar Word</a>
+                <span class="activity-tag">👵 Día de actividad con personas mayores</span>
             </div>
 
             <div class="doc-item">
