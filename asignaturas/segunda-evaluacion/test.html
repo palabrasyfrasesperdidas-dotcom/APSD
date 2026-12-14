@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test y pruebas · Evaluación 2 - Apoyo y atención psicosocial</title>
+    <style>
+        :root {
+            --board-frame: #4a3525;
+            --board-frame-light: #634832;
+            --bg-board: #25342c;
+            --text-chalk: #f4f4f0;
+            --postit-yellow: #fff3a8;
+            --postit-blue: #a0c4ff;
+            --postit-mint: #b9fbc0;
+            --postit-peach: #ffd6a5;
+            --postit-purple: #e2d9f3;
+            --postit-pink: #ffc6ff;
+            --text-dark: #252525;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #1c1917;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 18px;
+        }
+
+        .corkboard-container {
+            width: 100%;
+            max-width: 1120px;
+            background-color: #b88b5a;
+            background-image:
+                radial-gradient(rgba(82, 50, 22, 0.24) 1.2px, transparent 1.2px),
+                radial-gradient(rgba(255, 238, 204, 0.18) 1px, transparent 1px),
+                linear-gradient(145deg, #c39665 0%, #b38452 55%, #a57746 100%);
+            background-size: 18px 18px, 27px 27px, 100% 100%;
+            background-position: 0 0, 9px 13px, 0 0;
+            border: 14px solid var(--board-frame);
+            outline: 3px solid var(--board-frame-light);
+            border-radius: 18px;
+            padding: 30px 24px;
+            box-shadow:
+                inset 0 0 55px rgba(45, 25, 10, 0.55),
+                0 16px 38px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .header-card {
+            background: linear-gradient(165deg, #fffaf0 0%, #f4e7cf 100%);
+            color: #2d1e12;
+            border: 2px solid #d5be9b;
+            border-bottom: 6px solid #c6aa82;
+            border-radius: 14px;
+            padding: 20px 24px;
+            box-shadow:
+                0 10px 22px rgba(36, 20, 8, 0.34),
+                inset 0 2px 3px rgba(255, 255, 255, 0.9);
+        }
+
+        .course-tag {
+            display: inline-block;
+            font-size: 0.85em;
+            font-weight: 800;
+            color: #3b7a5e;
+            background: #e8f3ee;
+            border: 1px solid #bcd6ca;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .header-card h1 {
+            font-size: 2em;
+            line-height: 1.2;
+            font-weight: 800;
+            color: #2d1e12;
+        }
+
+        .header-card p {
+            font-size: 0.96em;
+            color: #4f3b2a;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        /* PANTALLA INTERMEDIA DE MODELOS */
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            perspective: 1100px;
+        }
+
+        .model-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 22px 20px;
+            min-height: 165px;
+            color: var(--text-dark);
+            border-radius: 4px 4px 18px 4px;
+            border-right: 5px solid rgba(0, 0, 0, 0.13);
+            border-bottom: 7px solid rgba(0, 0, 0, 0.2);
+            box-shadow:
+                0 10px 18px rgba(0, 0, 0, 0.35),
+                inset 0 2px 4px rgba(255, 255, 255, 0.65);
+            transition: transform 0.24s ease, box-shadow 0.24s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .model-card::before {
+            content: "";
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, #ff9e80, #b71c1c 75%);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .model-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 18px 26px rgba(0, 0, 0, 0.45);
+        }
+
+        .model-card h2 {
+            font-size: 1.25em;
+            font-weight: 800;
+            margin-top: 8px;
+            margin-bottom: 6px;
+        }
+
+        .model-card p {
+            font-size: 0.9em;
+            line-height: 1.35;
+        }
+
+        .model-cta {
+            margin-top: 14px;
+            font-size: 0.88em;
+            font-weight: 800;
+        }
+
+        .m-1 { background: linear-gradient(160deg, #fff9c4 0%, var(--postit-yellow) 100%); }
+        .m-2 { background: linear-gradient(160deg, #c7deff 0%, var(--postit-blue) 100%); }
+        .m-3 { background: linear-gradient(160deg, #ffe5c2 0%, var(--postit-peach) 100%); }
+        .m-4 { background: linear-gradient(160deg, #d7ffe0 0%, var(--postit-mint) 100%); }
+        .m-5 { background: linear-gradient(160deg, #efeaff 0%, var(--postit-purple) 100%); }
+        .m-6 { background: linear-gradient(160deg, #ffe2ff 0%, var(--postit-pink) 100%); }
+
+        /* ZONA DEL EXAMEN */
+        .exam-panel {
+            background-color: var(--bg-board);
+            color: var(--text-chalk);
+            border: 4px solid var(--board-frame);
+            border-radius: 14px;
+            padding: 24px 20px;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55), 0 10px 24px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .exam-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.22);
+        }
+
+        .exam-topbar h2 {
+            font-size: 1.45em;
+            color: var(--postit-yellow);
+        }
+
+        .section-heading {
+            font-size: 1.2em;
+            font-weight: 800;
+            color: var(--postit-blue);
+            margin-top: 6px;
+            margin-bottom: 4px;
+            padding-left: 10px;
+            border-left: 4px solid var(--postit-yellow);
+        }
+
+        .section-heading.theory-title {
+            color: var(--postit-mint);
+            border-left-color: var(--postit-mint);
+        }
+
+        .question-box {
+            background: rgba(255, 250, 240, 0.97);
+            color: var(--text-dark);
+            padding: 18px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .question-box h3 {
+            font-size: 1em;
+            line-height: 1.45;
+            font-weight: 700;
+            color: #1f1f1f;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.93em;
+            line-height: 1.35;
+            cursor: pointer;
+            padding: 7px 9px;
+            border-radius: 6px;
+            transition: background 0.15s ease;
+        }
+
+        .option-label:hover {
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        .option-label input[type="radio"] {
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .btn-reveal {
+            align-self: flex-start;
+            background-color: #3b7a5e;
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.88em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-reveal:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .theory-answer {
+            background: #e8f3ee;
+            border-left: 4px solid #3b7a5e;
+            color: #1f2e26;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 0.92em;
+            line-height: 1.48;
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .btn-primary {
+            background-color: var(--postit-yellow);
+            color: var(--text-dark);
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 0.98em;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .btn-secondary {
+            background-color: var(--board-frame);
+            color: var(--text-chalk);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.92em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            opacity: 0.88;
+        }
+
+        .result-box {
+            background: #fffaf0;
+            color: var(--text-dark);
+            border: 2px solid #d5be9b;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .result-box h2 {
+            font-size: 1.45em;
+            color: #2d1e12;
+        }
+
+        .result-details {
+            font-size: 1.02em;
+            line-height: 1.65;
+        }
+
+        .back-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background: linear-gradient(165deg, #fffaf0 0%, #f2e4c9 100%);
+            color: #2d1e12;
+            text-decoration: none;
+            font-size: 0.94em;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 1.5px solid #d5be9b;
+            border-bottom: 4px solid #c6aa82;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.34);
+        }
+
+        .home-icon {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+            color: #4a3525;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 680px) {
+            .corkboard-container {
+                border-width: 8px;
+                padding: 18px 14px;
+            }
+
+            .header-card h1 {
+                font-size: 1.55em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="corkboard-container">
+        <header class="header-card">
+            <span class="course-tag">Apoyo y atención psicosocial · Evaluación 2</span>
+            <h1 id="pageTitle">Pon a prueba tus conocimientos</h1>
+            <p id="pageSubtitle">Elige uno de los 6 modelos de prueba. Cada modelo incluye 20 preguntas tipo test puntuables y 4 preguntas teóricas con respuesta desplegable.</p>
+        </header>
+
+        <!-- PANTALLA INTERMEDIA: SELECCIÓN DE MODELO -->
+        <section id="modelSelection" class="models-grid" aria-label="Modelos de prueba de la segunda evaluación">
+            <article class="model-card m-1" onclick="iniciarModelo(1)">
+                <div>
+                    <h2>Modelo 1</h2>
+                    <p>20 preguntas tipo test + 4 preguntas teóricas (hasta el punto 2.6.2).</p>
+                </div>
+                <span class="model-cta">Comenzar Modelo 1 &rarr;</span>
+            </article>
+
+            <article class="model-card m-2" onclick="iniciarModelo(2)">
+                <div>
+                    <h2>Modelo 2</h2>
+                    <p>20 preguntas tipo test + 4 preguntas teóricas (hasta el punto 2.6.2).</p>
+                </div>
+                <span class="model-cta">Comenzar Modelo 2 &rarr;</span>
+            </article>
+
+            <article class="model-card m-3" onclick="iniciarModelo(3)">
+                <div>
+                    <h2>Modelo 3</h2>
+                    <p>20 preguntas tipo test + 4 preguntas teóricas (hasta el punto 2.6.2).</p>
+                </div>
+                <span class="model-cta">Comenzar Modelo 3 &rarr;</span>
+            </article>
+
+            <article class="model-card m-4" onclick="iniciarModelo(4)">
+                <div>
+                    <h2>Modelo 4</h2>
+                    <p>20 preguntas tipo test + 4 preguntas teóricas (hasta el punto 2.6.2).</p>
+                </div>
+                <span class="model-cta">Comenzar Modelo 4 &rarr;</span>
+            </article>
+
+            <article class="model-card m-5" onclick="iniciarModelo(5)">
+                <div>
+                    <h2>Modelo 5</h2>
+                    <p>20 preguntas tipo test + 4 preguntas teóricas (hasta el punto 2.6.2).</p>
+                </div>
+                <span class="model-cta">Comenzar Modelo 5 &rarr;</span>
+            </article>
+
+            <article class="model-card m-6" onclick="iniciarModelo(6)">
+                <div>
+                    <h2>Modelo 6</h2>
+                    <p>20 preguntas tipo test + 4 preguntas teóricas (hasta el punto 2.6.2).</p>
+                </div>
+                <span class="model-cta">Comenzar Modelo 6 &rarr;</span>
+            </article>
+        </section>
+
+        <!-- PANTALLA DEL EXAMEN -->
+        <section id="examPanel" class="exam-panel hidden" aria-label="Desarrollo de la prueba">
+            <div class="exam-topbar">
+                <h2 id="examHeading">Modelo X</h2>
+                <button type="button" class="btn-secondary" onclick="volverASelector()">&larr; Cambiar de modelo</button>
+            </div>
+
+            <form id="examForm"></form>
+
+            <div class="actions-row">
+                <button type="button" class="btn-primary" onclick="corregirTest()">📊 Corregir test (solo preguntas tipo test)</button>
+                <button type="button" class="btn-secondary" onclick="volverASelector()">Volver a elegir modelo</button>
+            </div>
+
+            <div id="resultBox" class="result-box hidden">
+                <h2 id="resultTitle"></h2>
+                <div id="resultDetails" class="result-details"></div>
+                <div class="actions-row" style="justify-content: center;">
+                    <button type="button" class="btn-primary" onclick="volverASelector()">🔄 Elegir otro modelo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVEGACIÓN INFERIOR (PANTALLA INTERMEDIA Y GENERAL) -->
+        <nav class="back-nav" aria-label="Navegación principal">
+            <a href="index.html" class="back-btn">
+                <span>&larr; Volver a Evaluación 2</span>
+            </a>
+            <a href="../../index.html" class="back-btn">
+                <svg class="home-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 3.172L2.5 11.7H5.5V20.5H10.5V14.5H13.5V20.5H18.5V11.7H21.5L12 3.172Z"/>
+                </svg>
+                <span>Volver al índice</span>
+            </a>
+        </nav>
+    </main>
+
+    <script>
+        const modelosData = {
+            1: {
+                test: [
+                    { q: "¿En qué obra aborda Rafael Benito la neurociencia aplicada a las relaciones cotidianas y a las ABVD?", opts: ["Cerebros moldeando otros cerebros", "Manual de habilidades sociales", "Psicología del envejecimiento", "Mediación en centros sociales"], ans: 0 },
+                    { q: "¿Qué ocurre en el cerebro al recibir un buen trato constante y respetuoso según el texto?", opts: ["Se bloquea la plasticidad cerebral", "Se reduce el contacto emocional", "Se fortalece la resiliencia afectiva", "Se anulan las respuestas sociales"], ans: 2 },
+                    { q: "¿Cuál es una de las tres claves prácticas del enfoque de neurociencia del buen trato?", opts: ["Imponer normas sin explicaciones", "Practicar la anticipación de cambios", "Evitar el diálogo sobre emociones", "Aplicar castigos inmediatos siempre"], ans: 1 },
+                    { q: "¿Qué se logra al mirar más allá de la conducta y evitar etiquetas diagnósticas?", opts: ["Acelerar el ritmo de las rutinas", "Sustituir la entrevista inicial", "Limitar el uso de apoyos técnicos", "Proteger la dignidad y la autonomía"], ans: 3 },
+                    { q: "¿Cómo se definen las habilidades sociales en el documento de teoría?", opts: ["Conjunto de capacidades para relacionarse", "Normas rígidas de etiqueta formal", "Pruebas médicas de memoria verbal", "Registros de asistencia residencial"], ans: 0 },
+                    { q: "¿Qué ciclo activa la competencia social ante una situación interpersonal?", opts: ["Estímulo, pausa, silencio y cierre", "Pensamiento, emoción y acción", "Lectura, escritura y cálculo", "Observación, crítica y acuerdo"], ans: 1 },
+                    { q: "¿A qué corresponden los componentes conductuales o de acción de las habilidades sociales?", opts: ["A la autoestima y el estado de ánimo", "A la memoria y el razonamiento", "A la forma de comportarse y responder", "A la empatía y la ecopatía"], ans: 2 },
+                    { q: "¿Qué elementos forman parte de los componentes emocionales de las habilidades sociales?", opts: ["La prosodia, el timbre y el ritmo", "La distancia de seguridad corporal", "La planificación de tareas diarias", "La timidez, ansiedad y autoestima"], ans: 3 },
+                    { q: "¿Cuál de las siguientes capacidades pertenece a los componentes cognitivos o psicológicos?", opts: ["Captar información y razonar", "Asentir con un gesto de cabeza", "Modular el volumen de la voz", "Mantener una sonrisa cordial"], ans: 0 },
+                    { q: "¿Qué conviene hacer al emitir instrucciones verbales a personas en situación de dependencia?", opts: ["Hablar deprisa para ahorrar tiempo", "Adaptar léxico y pedir feedback", "Usar tecnicismos sin aclaraciones", "Evitar preguntas de comprobación"], ans: 1 },
+                    { q: "¿Qué función cumple la comunicación no verbal respecto al mensaje verbal?", opts: ["Sustituye siempre todo el habla", "Elimina la necesidad de escuchar", "Puede ratificarlo o contradecirlo", "Solo aparece en el lenguaje escrito"], ans: 2 },
+                    { q: "¿Qué abarca el paralenguaje o comunicación no verbal vocal?", opts: ["La postura, el peinado y el vestido", "La distancia entre interlocutores", "El contacto ocular y las manos", "El tono, entonación y fluidez"], ans: 3 },
+                    { q: "¿Qué postura corporal favorece una actitud de acercamiento en la kinésica?", opts: ["Cuerpo ligeramente hacia delante", "Brazos cruzados y mirada baja", "Espalda girada y pasos atrás", "Gestos bruscos y muy exagerados"], ans: 0 },
+                    { q: "¿Qué expresa la proxémica o proxemia en la interacción con otra persona?", opts: ["El nivel de vocabulario técnico", "El espacio personal y la distancia", "La rapidez del razonamiento lógico", "La frecuencia del refuerzo social"], ans: 1 },
+                    { q: "¿Por qué influye la apariencia personal en la relación e integración de la persona?", opts: ["Porque determina el diagnóstico clínico", "Porque sustituye a la escucha activa", "Porque afecta a la percepción y acogida", "Porque evita cualquier tipo de conflicto"], ans: 2 },
+                    { q: "¿En qué consiste el parafraseo como técnica sencilla de feedback?", opts: ["Repetir palabra por palabra un texto", "Cambiar de tema con rapidez", "Corregir el tono de voz del otro", "Decir con palabras propias lo oído"], ans: 3 },
+                    { q: "¿Cuál es la principal diferencia entre empatía y simpatía según el documento?", opts: ["La simpatía puede hacer propios los problemas", "La empatía exige siempre dar la razón", "La empatía impide comprender al otro", "La simpatía es una técnica cognitiva"], ans: 0 },
+                    { q: "¿Quién acuñó en 2004 el término ecopatía y a qué se refiere?", opts: ["Rafael Benito; a la memoria visual", "Luis González de Rivera; a manejar el contagio", "Eglantyne Jebb; al espacio educativo", "Un protocolo legal; a la mediación"], ans: 1 },
+                    { q: "¿Cómo se caracteriza el estilo de conducta interpersonal pasivo-agresivo?", opts: ["Expresa opiniones con total claridad", "Cede siempre sin sentir malestar", "Muestra hostilidad de forma indirecta", "Impone criterios a gritos y amenazas"], ans: 2 },
+                    { q: "¿Qué significa realmente comportarse de manera asertiva según el temario?", opts: ["Tener siempre la razón en un debate", "Evitar cualquier desacuerdo o crítica", "Callar para no herir a nadie nunca", "Expresar postura propia con respeto"], ans: 3 }
+                ],
+                teoria: [
+                    { q: "Explica las tres claves prácticas de intervención basadas en la neurociencia del buen trato y la competencia social.", ans: "Son: 1) Establecer límites claros (aportan previsibilidad, seguridad y un marco respetuoso de convivencia); 2) Practicar la anticipación (avisar de cambios, transiciones o apoyos reduce la incertidumbre, la ansiedad y los bloqueos); y 3) Mirar más allá de la conducta y evitar etiquetas (interpretar lo que la persona siente, necesita o comunica protegiendo su dignidad y fomentando su autonomía y ACP/AICP)." },
+                    { q: "Define qué son las habilidades sociales y enumera sus tres componentes principales.", ans: "Las habilidades sociales son el conjunto de capacidades y destrezas que ayudan a funcionar con eficacia en las relaciones interpersonales. Sus tres componentes son: 1) conductuales o de acción (forma de comportarse, competencia comunicativa y conducta predominante), 2) emocionales (emociones, sentimientos, afectos, estado de ánimo y autoestima) y 3) cognitivos o psicológicos (percibir, procesar y utilizar información)." },
+                    { q: "Enumera los cuatro componentes de la comunicación no verbal y resume las pautas principales del paralenguaje.", ans: "Los cuatro componentes son: 1) paralenguaje o comunicación no verbal vocal, 2) kinésica o lenguaje corporal, 3) proxémica o proxemia y 4) apariencia personal. En el paralenguaje se recomienda hablar con voz cálida y modulada, volumen audible sin gritar, buena fluidez (ni muy rápido ni muy lento) y correcta pronunciación y vocalización." },
+                    { q: "Explica qué es la escucha activa, qué técnicas de feedback se mencionan y qué diferencia hay entre empatía, simpatía y ecopatía.", ans: "La escucha activa es atender al mensaje verbal y no verbal para comprender lo que el otro quiere comunicar, apoyada en feedback (parafraseo, preguntas aclaratorias y petición de repetición/ampliación). La empatía es comprender los sentimientos del otro desde su perspectiva; la simpatía es una inclinación afectiva que puede llevar a identificarse y vivir sus problemas como propios; y la ecopatía (término de Luis González de Rivera, 2004) es el manejo adecuado del contagio emocional poniendo límites sanos." }
+                ]
+            },
+            2: {
+                test: [
+                    { q: "¿Qué relación destaca Rafael Benito entre las interacciones cotidianas y el cerebro?", opts: ["Que solo cambian en la infancia temprana", "Que moldean el cerebro mediante plasticidad", "Que no afectan a la estabilidad emocional", "Que dependen únicamente de fármacos"], ans: 1 },
+                    { q: "¿Qué favorece en la persona usuaria una relación de sintonía y buen trato constante?", opts: ["Mayor inseguridad ante cambios diarios", "Dependencia total de las decisiones ajenas", "Sensación de seguridad y mejor funcionamiento", "Aislamiento progresivo del grupo"], ans: 2 },
+                    { q: "¿Para qué sirve practicar la anticipación antes de un cambio o apoyo en las rutinas?", opts: ["Para aumentar la sorpresa en el grupo", "Para sustituir la escucha activa", "Para evitar explicar el objetivo", "Para reducir ansiedad e incertidumbre"], ans: 3 },
+                    { q: "¿Cuál es el objetivo general al trabajar las habilidades sociales en la dependencia?", opts: ["Que dispongan de un repertorio amplio y eficaz", "Que repitan respuestas memorizadas siempre", "Que eviten pedir ayuda cuando la precisen", "Que acepten críticas ofensivas sin límite"], ans: 0 },
+                    { q: "¿Qué papel desempeña el pensamiento dentro del ciclo pensamiento-emoción-acción?", opts: ["Es una reacción física automática", "Es la interpretación desde la propia perspectiva", "Es el último paso tras la conducta", "Es un rasgo físico de la postura"], ans: 1 },
+                    { q: "¿Qué ejemplo corresponde a un componente emocional de las habilidades sociales?", opts: ["Explicar un acuerdo con calma", "Preguntar para aclarar un mensaje", "Sentir labilidad emocional o baja autoestima", "Calcular el cambio en una compra"], ans: 2 },
+                    { q: "¿Qué capacidad se incluye dentro de los componentes cognitivos o psicológicos?", opts: ["Cruzar las piernas al sentarse", "Elevar el tono al hablar de lejos", "Usar un timbre luminoso en casa", "Recordar y resolver problemas cotidianos"], ans: 3 },
+                    { q: "¿Qué dos aspectos deben cuidarse al dar instrucciones verbales según el punto 2.4.1?", opts: ["Adaptar el lenguaje y generar feedback", "Hablar en voz baja y sin pausas", "Usar frases largas y complejas", "Evitar comprobar si se ha entendido"], ans: 0 },
+                    { q: "¿Qué ocurre si el gesto no verbal contradice lo que se dice con palabras?", opts: ["El mensaje verbal siempre se impone", "Se genera contradicción, como en la ironía", "La persona deja de percibir el tono", "Se mejora automáticamente la claridad"], ans: 1 },
+                    { q: "¿Qué se recomienda evitar al regular la fluidez del paralenguaje?", opts: ["Hablar con calidez y pausa natural", "Pronunciar con claridad las palabras", "Hablar demasiado rápido o demasiado lento", "Mantener un volumen audible"], ans: 2 },
+                    { q: "¿Qué rasgos corporales se trabajan dentro de la kinésica o lenguaje corporal?", opts: ["La higiene, el calzado y el peinado", "La distancia íntima y pública", "El tono, el timbre y las vocalizaciones", "Mirada, expresión facial, gestos y postura"], ans: 3 },
+                    { q: "¿Cómo debe ser la distancia efectiva en la proxémica durante una intervención?", opts: ["Lo más próxima posible sin invadir seguridad", "Siempre a más de tres metros de distancia", "Pegada al cuerpo sin respetar espacio", "Igual en cualquier persona y contexto"], ans: 0 },
+                    { q: "¿Qué efecto puede tener el cuidado de la apariencia personal en el grupo?", opts: ["Impide la comunicación verbal directa", "Puede facilitar la aceptación e integración", "Sustituye la empatía del profesional", "Elimina la necesidad de límites claros"], ans: 1 },
+                    { q: "¿Qué técnica de feedback consiste en pedir que se aclare o confirme lo relatado?", opts: ["Parafraseo literal del mensaje", "Silencio prolongado sin respuesta", "Formulación de preguntas aclaratorias", "Cambio brusco de conversación"], ans: 2 },
+                    { q: "¿Qué ventaja aporta adoptar puntos de vista distintos mediante la empatía?", opts: ["Reduce las opciones de solución", "Impide revisar la propia postura", "Genera mayor rigidez en el diálogo", "Amplía el rango de posibles soluciones"], ans: 3 },
+                    { q: "¿Por qué la simpatía excesiva puede dificultar la ayuda profesional?", opts: ["Porque puede llevar a vivir el problema como propio", "Porque impide mostrar cercanía humana", "Porque obliga a usar un tono agresivo", "Porque anula la capacidad de oír sonidos"], ans: 0 },
+                    { q: "¿Qué permite evitar una gestión adecuada de la ecopatía?", opts: ["Perder el contacto visual con el grupo", "Dejarse inundar por emociones o manipulaciones", "Renunciar a la comunicación asertiva", "Ocultar los objetivos de la sesión"], ans: 1 },
+                    { q: "¿Cómo actúa una persona con estilo de conducta agresivo?", opts: ["Calla sus deseos por miedo a discutir", "Busca acuerdos mediante diálogo respetuoso", "Impone criterios mediante ataques o violencia", "Responde con sarcasmo encubierto"], ans: 2 },
+                    { q: "¿Qué caracteriza al estilo pasivo o inhibido en las relaciones interpersonales?", opts: ["Defiende sus derechos con firmeza", "Ataca verbalmente ante cualquier duda", "Usa ironía para expresar enfado", "No expresa deseos por temor o inseguridad"], ans: 3 },
+                    { q: "¿Qué estrategia forma parte de la mejora de la asertividad según el punto 2.5.2?", opts: ["Decir que no sin culpabilidad", "Aceptar críticas ofensivas de desahogo", "Disculparse siempre por cualquier motivo", "Responder con agresividad a provocaciones"], ans: 0 }
+                ],
+                teoria: [
+                    { q: "Resume los fundamentos neurocientíficos expuestos al inicio del documento a partir de Rafael Benito y su obra 'Cerebros moldeando otros cerebros'.", ans: "Las habilidades sociales favorecen conductas adaptativas y positivas. Según Rafael Benito, las interacciones cotidianas —especialmente durante las ABVD— influyen en la plasticidad cerebral: un buen trato constante y respetuoso modifica respuestas cerebrales, fortalece la resiliencia y la estabilidad emocional y, mediante una relación de sintonía y un entorno cuidado, aporta seguridad y mejora el funcionamiento emocional, cognitivo y relacional." },
+                    { q: "Explica cómo funciona el ciclo pensamiento - emoción - acción y qué papel tiene cada uno de los tres componentes de las habilidades sociales.", ans: "La competencia social activa el ciclo pensamiento-emoción-acción: cómo interpretamos una situación (pensamiento) influye en lo que sentimos (emoción) y en cómo actuamos (acción), retroalimentándose. Los componentes conductuales definen la respuesta y competencia comunicativa; los emocionales abarcan sentimientos, estado de ánimo y autoestima; y los cognitivos comprenden percibir, procesar y utilizar información." },
+                    { q: "Detalla las pautas de comunicación verbal y las cuatro dimensiones de la comunicación no verbal recogidas en el apartado 2.4.", ans: "En comunicación verbal hay que adaptar el léxico y la gramática a las capacidades de la persona y comprobar la comprensión mediante feedback. En comunicación no verbal destacan: 1) paralenguaje (calidad de voz, prosodia, fluidez y vocalizaciones), 2) kinésica (mirada, expresión facial, gestos y postura), 3) proxémica (distancia efectiva respetando la zona de seguridad) y 4) apariencia personal (higiene, vestido y peinado)." },
+                    { q: "Describe los cuatro modelos o estilos de conducta interpersonal (2.5.1) y aclara qué implica la asertividad.", ans: "Los cuatro estilos son: asertivo (expresa pensamientos y emociones con seguridad y respeto mutuo), agresivo (impone criterios mediante ataques o falta de respeto), pasivo o inhibido (calla deseos e intereses por inseguridad o temor) y pasivo-agresivo (expresa hostilidad de forma indirecta, como sarcasmo o segundas intenciones). La asertividad no significa tener siempre razón, sino expresar la propia postura sin temor, respetando a los demás y aceptando poder equivocarse." }
+                ]
+            },
+            3: {
+                test: [
+                    { q: "¿Con qué enfoques conecta el trabajo sobre el buen trato y el acompañamiento en el documento?", opts: ["Con la autonomía y la atención centrada en la persona", "Con el aislamiento en salas cerradas", "Con la sanción sistemática de errores", "Con la eliminación de rutinas diarias"], ans: 0 },
+                    { q: "¿Qué aportan los límites claros en la intervención cotidiana con personas dependientes?", opts: ["Incertidumbre sobre las normas del grupo", "Previsibilidad, seguridad y convivencia respetuosa", "Mayor desorden en los horarios de comida", "Dificultad para expresar necesidades básicas"], ans: 1 },
+                    { q: "¿Qué ocurre cuando se reduce una persona únicamente a etiquetas diagnósticas?", opts: ["Se comprende mejor su mundo emocional", "Se potencia su iniciativa espontánea", "Se puede dañar su dignidad y empatía", "Se facilita su autonomía sin apoyos"], ans: 2 },
+                    { q: "¿Por qué es importante conocer los componentes psicológicos en personas dependientes?", opts: ["Porque todas tienen las mismas destrezas", "Porque nunca cambian con la edad", "Porque no influyen en la comunicación", "Porque algunas presentan dificultades cognitivas"], ans: 3 },
+                    { q: "¿Qué elemento forma parte de los componentes conductuales o de acción?", opts: ["La competencia comunicativa de la persona", "La autoestima y el estado de ánimo", "La capacidad de recordar datos", "El nivel de contagio emocional"], ans: 0 },
+                    { q: "¿Qué significa pedir que se reformule o amplíe lo no comprendido en la escucha activa?", opts: ["Interrumpir para dar un consejo rápido", "Aplicar feedback para aclarar el mensaje", "Dar por supuesto el significado exacto", "Cerrar la conversación de inmediato"], ans: 1 },
+                    { q: "¿Qué puede provocar hablar demasiado despacio al comunicarse con otra persona?", opts: ["Mayor comprensión en todos los casos", "Más facilidad para memorizar datos", "Aburrimiento o impaciencia en el oyente", "Aumento del contacto ocular espontáneo"], ans: 2 },
+                    { q: "¿Qué gesto facial se aconseja cuidar especialmente dentro de la kinésica?", opts: ["Mantener el ceño fruncido con firmeza", "Evitar mirar al rostro del interlocutor", "Mirar hacia el suelo mientras se habla", "Mostrar una sonrisa genuina y cercana"], ans: 3 },
+                    { q: "¿Qué error se debe evitar al gestionar la distancia física en la proxémica?", opts: ["Invadir la zona de seguridad del otro", "Adapta la cercanía al contexto de trato", "Observar la comodidad de la persona", "Mantener una postura respetuosa"], ans: 0 },
+                    { q: "¿Qué aspecto forma parte de la apariencia personal según el punto 2.4.2?", opts: ["El número de preguntas de un test", "El vestido, la higiene y el peinado", "La velocidad de lectura de un texto", "El tipo de refuerzo material elegido"], ans: 1 },
+                    { q: "¿Qué hace el feedback durante un diálogo con una persona usuaria?", opts: ["Sustituye la atención no verbal", "Impide aclarar dudas del relato", "Hace sentir escuchada y motiva el relato", "Limita la participación del interlocutor"], ans: 2 },
+                    { q: "¿Cuál de estas opciones es una ventaja de aceptar puntos de vista distintos?", opts: ["Imponer siempre el criterio propio", "Evitar escuchar argumentos ajenos", "Mantener opiniones sin revisarlas", "Mejor comprensión de los problemas"], ans: 3 },
+                    { q: "¿Qué riesgo tiene confundir empatía con simpatía en el trato diario?", opts: ["Identificarse y perder objetividad de ayuda", "Hablar con demasiada frialdad clínica", "No percibir el estado de ánimo ajeno", "Omitir las normas de convivencia"], ans: 0 },
+                    { q: "¿Qué busca la ecopatía ante emociones o intentos de manipulación ajenos?", opts: ["Anular cualquier emoción del profesional", "Mantener límites razonables y manejo sano", "Reaccionar con enfado o sarcasmo", "Rechazar todo diálogo con la familia"], ans: 1 },
+                    { q: "¿Qué consecuencia suele tener el estilo pasivo-agresivo en las relaciones?", opts: ["Resuelve los conflictos con rapidez", "Aumenta la confianza mutua sin esfuerzo", "Acentúa malentendidos y conflictos", "Favorece la escucha activa abierta"], ans: 2 },
+                    { q: "¿Qué implica trabajar la autoestima dentro de las estrategias de asertividad?", opts: ["Renunciar a los propios derechos básicos", "Depender siempre de la aprobación ajena", "Rechazar cualquier sugerencia de mejora", "Unir autoconfianza y autoaceptación"], ans: 3 },
+                    { q: "¿Qué críticas deben aceptarse según el documento al trabajar la asertividad?", opts: ["Solo las constructivas para resolver problemas", "Todas, incluidas las descalificaciones", "Ninguna, aunque ayuden a mejorar", "Únicamente las que coinciden con lo pensado"], ans: 0 },
+                    { q: "¿Cuándo conviene pedir disculpas según las estrategias de asertividad?", opts: ["Siempre ante cualquier situación cotidiana", "Solo cuando la situación lo requiera", "Nunca para no mostrar debilidad", "Únicamente si lo exige otra persona"], ans: 1 },
+                    { q: "¿Cuál es la triple finalidad de las técnicas de modificación de conducta?", opts: ["Castigar, aislar y limitar la comunicación", "Evaluar, diagnosticar y archivar datos", "Aumentar, instaurar y reducir conductas", "Sustituir, delegar y evitar el seguimiento"], ans: 2 },
+                    { q: "¿Qué ocurre en la cuarta fase de aplicación de una técnica de modificación de conducta?", opts: ["Se define por primera vez el problema", "Se elige el premio sin observar al usuario", "Se suspende cualquier contacto posterior", "Se realiza seguimiento para mantenerla"], ans: 3 }
+                ],
+                teoria: [
+                    { q: "Explica las estrategias para mejorar la asertividad del punto 2.5.2 y las precauciones señaladas sobre las críticas y las conductas disruptivas.", ans: "Se trabaja: 1) la autoestima (autoconfianza y autoaceptación sin renunciar a derechos), 2) la expresión de opiniones propias (incluso minoritarias y decir 'no' sin culpa), 3) la aceptación y valoración de críticas, 4) el control de emociones e impulsos ante provocaciones y 5) la disculpa adecuada. Solo deben aceptarse las críticas constructivas orientadas a resolver problemas (no los ataques o desahogos), y en residencias las conductas agresivas o disruptivas deben reconducirse con modificación de conducta y gestión de conflictos." },
+                    { q: "Define qué es una técnica de modificación de conducta, indica su triple finalidad y enumera las 4 fases de su aplicación.", ans: "Es una estrategia o procedimiento para transformar patrones de comportamiento habitual hacia una conducta adecuada. Su triple finalidad es: incrementar o perfeccionar conductas deseadas, implementar nuevas conductas y eliminar o reducir conductas inadecuadas. Sus 4 fases son: 1) identificación y delimitación de la conducta, 2) establecimiento de objetivos, 3) aplicación de la técnica adecuada y 4) seguimiento para asegurar su mantenimiento y generalización." },
+                    { q: "Explica en qué consiste el refuerzo positivo, sus tipos y en qué se basa el sistema de economía de fichas.", ans: "El refuerzo positivo consiste en aplicar una consecuencia agradable tras una conducta deseada. Incluye refuerzos sociales (elogios, alabanzas, aprobación), materiales (premios, regalos), basados en actividades (ocio, salidas) y canjeables (fichas). La economía de fichas usa fichas difíciles de falsear para premiar conductas deseadas (y que pueden perderse ante conductas inadecuadas), acordando previamente conductas, valor de las fichas y recompensas." },
+                    { q: "Explica las pautas de administración de refuerzos y las 3 fases de frecuencia (continuo, intermitente y desvanecimiento).", ans: "Los refuerzos deben ajustarse a los intereses de la persona (evitando insuficiencia o saciación) y aplicarse lo más inmediatamente posible tras la conducta meta (nunca antes). Su secuencia de frecuencia pasa por: 1) refuerzo continuo (en cada ejecución deseada), 2) refuerzo intermitente (se espacia y refuerza solo algunas veces para generalizar) y 3) desvanecimiento o retirada paulatina manteniendo cierto refuerzo social." }
+                ]
+            },
+            4: {
+                test: [
+                    { q: "¿Qué relación se establece en el texto entre buen trato y resiliencia?", opts: ["El buen trato debilita la resiliencia", "El buen trato fortalece la resiliencia", "La resiliencia no depende del trato", "El trato solo influye en el descanso"], ans: 1 },
+                    { q: "¿Por qué es clave practicar la anticipación ante transiciones o apoyos?", opts: ["Porque evita avisar de cambios imprevistos", "Porque aumenta la tensión de la espera", "Porque reduce bloqueos y ansiedad", "Porque elimina la necesidad de límites"], ans: 2 },
+                    { q: "¿Qué se busca al interpretar lo que la persona siente o necesita tras su conducta?", opts: ["Aplicar etiquetas rápidas sin contexto", "Restar importancia a sus emociones", "Evitar cualquier ajuste en el entorno", "Responder con empatía y dignidad"], ans: 3 },
+                    { q: "¿Qué se pretende conseguir en la intervención con personas dependientes respecto a las habilidades sociales?", opts: ["Amplio repertorio y uso eficaz", "Respuestas mecánicas sin adaptar", "Evitar toda interacción grupal", "Depender siempre de instrucciones"], ans: 0 },
+                    { q: "¿Qué representa la acción dentro del ciclo pensamiento-emoción-acción?", opts: ["Un sentimiento previo al estímulo", "El comportamiento o respuesta adoptada", "Un recuerdo sin relación con el trato", "Una regla escrita del centro"], ans: 1 },
+                    { q: "¿A qué grupo pertenece la capacidad de percibir y procesar información?", opts: ["Componentes emocionales o afectivos", "Componentes físicos de higiene", "Componentes cognitivos o psicológicos", "Componentes de distancia corporal"], ans: 2 },
+                    { q: "¿Cuál es una pauta recomendada en la comunicación verbal en dependencia?", opts: ["Usar frases largas sin comprobar", "Hablar gritando para ser oído", "Ignorar las dificultades lingüísticas", "Adaptar léxico y comprobar comprensión"], ans: 3 },
+                    { q: "¿Qué papel cumple el paralenguaje en la comunicación no verbal?", opts: ["Aporta cualidades vocales sin palabras", "Define el color de la ropa usada", "Mide los metros de distancia física", "Sustituye la expresión facial"], ans: 0 },
+                    { q: "¿Qué se debe procurar al hablar respecto a la pronunciación y el tono?", opts: ["Gritar para marcar autoridad", "Pronunciar claro y modular con calidez", "Hablar en voz apenas audible", "Mantener un tono monótono siempre"], ans: 1 },
+                    { q: "¿Qué se recomienda respecto a los gestos de manos y brazos en la kinésica?", opts: ["Ocultarlos siempre tras la espalda", "Moverlos de forma brusca y continua", "Gesticular sin exageraciones", "Mantenerlos rígidos en todo momento"], ans: 2 },
+                    { q: "¿Qué aspecto se valora en la proxémica durante una conversación?", opts: ["La ortografía de un informe", "El número de participantes del grupo", "El tipo de música ambiental", "La distancia adecuada sin invadir"], ans: 3 },
+                    { q: "¿Qué técnica de feedback consiste en hacer preguntas para aclarar o confirmar?", opts: ["Preguntas de aclaración o confirmación", "Repetición mecánica sin escuchar", "Silencio absoluto ante la duda", "Desviar la atención a otro tema"], ans: 0 },
+                    { q: "¿Qué ventaja tiene equilibrar el propio punto de vista al practicar la empatía?", opts: ["Imponer la opinión personal sin matices", "Ajustarse mejor a una realidad diversa", "Cerrar el diálogo ante desacuerdos", "Aumentar la desconfianza del otro"], ans: 1 },
+                    { q: "¿Qué define la simpatía en contraste con la empatía según el documento?", opts: ["Comprensión objetiva sin implicación", "Análisis frío de normas legales", "Inclinación afectiva que puede identificar", "Técnica para ordenar pasos de tarea"], ans: 2 },
+                    { q: "¿Qué implica poner límites razonables en la ecopatía?", opts: ["Rechazar todo contacto afectivo", "Exigir obediencia absoluta al grupo", "Responder con burla o sarcasmo", "Manejar el contagio emocional con equilibrio"], ans: 3 },
+                    { q: "¿Qué caracteriza al estilo de conducta agresivo frente a los demás?", opts: ["Infravalora y no respeta derechos", "Escucha y busca acuerdos justos", "Calla por miedo a perder afecto", "Expresa dudas con tono sereno"], ans: 0 },
+                    { q: "¿Qué ocurre habitualmente cuando una persona actúa de forma pasiva o inhibida?", opts: ["Defiende sus intereses sin rodeos", "Anteponiendo lo ajeno, no logra lo deseado", "Resuelve los conflictos con facilidad", "Responde con ironía y sarcasmo"], ans: 1 },
+                    { q: "¿Qué actitud se promueve ante las críticas constructivas en la asertividad?", opts: ["Vivirlas como una derrota personal", "Rechazarlas sin escuchar su contenido", "Valorarlas y ajustar opinión si procede", "Contestar con ataques verbales"], ans: 2 },
+                    { q: "¿Qué busca la disciplina positiva frente a la disciplina punitiva tradicional?", opts: ["Generar miedo y resentimiento", "Atentar contra la dignidad personal", "Imponer castigos sin explicación", "Acompañar y proponer alternativas"], ans: 3 },
+                    { q: "¿En qué consiste la extinción como técnica para reducir conductas?", opts: ["Ignorar la conducta sin darle refuerzo", "Aplicar un castigo físico inmediato", "Retirar un objeto agradable tras actuar", "Repetir la conducta correcta cinco veces"], ans: 0 }
+                ],
+                teoria: [
+                    { q: "Explica en qué consiste la técnica del modelado (2.6.2) y describe los 5 pasos de su procedimiento.", ans: "El modelado se basa en observar a un modelo influyente o creíble (profesional de referencia o pares con experiencias similares) cuya conducta, pensamientos o actitudes se consideran adecuados para imitarlos. Sus 5 pasos son: 1) presentación de la conducta a conseguir, 2) muestra de la conducta por el modelo, 3) imitación de la persona usuaria con refuerzo positivo tras ejecutarla, 4) consolidación mediante ensayos y 5) desvanecimiento paulatino del refuerzo." },
+                    { q: "Explica en qué consiste el moldeado, en qué se diferencia del modelado y qué son los instigadores y la guía física.", ans: "El moldeado consiste en reforzar selectivamente las conductas más cercanas a la meta mediante aproximaciones sucesivas, útil cuando la conducta no está en el repertorio o cuesta por limitaciones funcionales. A diferencia del modelado (imitar una muestra), moldea progresivamente la conducta apoyándose en refuerzos, modelado, instigadores o incitadores (ayudas verbales, gestuales o visuales que se retiran poco a poco) y guía física (provocar físicamente el movimiento, manual o con apoyo, junto a instrucciones)." },
+                    { q: "Explica en qué consiste el encadenamiento y cuáles son sus 4 fases de aplicación.", ans: "El encadenamiento consiste en descomponer una conducta compleja en una sucesión de conductas más sencillas cuando las subconductas ya existen en el repertorio pero no se enlazan bien (p. ej., vestirse, comer o asearse). Sus 4 fases son: 1) especificar la conducta final y las subconductas ordenadas, 2) secuenciar las instrucciones según la capacidad de la persona, 3) entrenar cada subconducta y 4) encadenarlas en orden desde la primera hasta completar la tarea." },
+                    { q: "Compara los dos aspectos clave de la neurociencia del buen trato y la competencia social respecto a la relación profesional-usuario.", ans: "Cuidar el entorno y construir una relación de sintonía entre el profesional y la persona usuaria genera seguridad y mejora su funcionamiento emocional, cognitivo y relacional. Combinado con límites claros, anticipación y mirar más allá de la conducta sin etiquetas, protege la dignidad y favorece la autonomía y la Atención Centrada en la Persona (ACP/AICP)." }
+                ]
+            },
+            5: {
+                test: [
+                    { q: "¿Durante qué tipo de actividades cotidianas cobra especial relevancia la neurociencia del buen trato?", opts: ["Durante las actividades básicas de la vida diaria", "Solo durante excursiones puntuales", "Exclusivamente en reuniones formales", "Únicamente al revisar documentación"], ans: 0 },
+                    { q: "¿Qué efecto tiene avisar previamente de un cambio de actividad o apoyo?", opts: ["Aumenta la desorientación del usuario", "Disminuye la ansiedad y los bloqueos", "Impide que la persona participe", "Obliga a suspender la rutina diaria"], ans: 1 },
+                    { q: "¿Qué se prioriza al evitar etiquetas conductuales o diagnósticas?", opts: ["Clasificar a la persona por sus fallos", "Limitar su capacidad de decisión", "Comprender necesidades y proteger dignidad", "Aplicar un trato uniforme sin matices"], ans: 2 },
+                    { q: "¿Qué relación existe entre pensamiento, emoción y acción en el documento?", opts: ["Son compartimentos aislados sin relación", "Solo importa la acción visible externa", "La emoción nunca influye en la conducta", "Se influyen mutuamente en un ciclo"], ans: 3 },
+                    { q: "¿Qué aspecto forma parte de los componentes conductuales de las habilidades sociales?", opts: ["El tipo de conducta predominante", "La memoria de corto plazo", "El nivel de simpatía afectiva", "La higiene del calzado usado"], ans: 0 },
+                    { q: "¿Qué incluye el área de los componentes emocionales de la competencia social?", opts: ["La velocidad al calcular cuentas", "Las emociones, afectos y autoestima", "El orden de los pasos de una tarea", "La distancia de seguridad espacial"], ans: 1 },
+                    { q: "¿Qué ocurre cuando no se adapta el mensaje verbal a las capacidades de la persona?", opts: ["Se facilita la autonomía de inmediato", "Se refuerza la escucha activa mutua", "Pueden surgir dificultades de comprensión", "Se acelera el aprendizaje sin apoyos"], ans: 2 },
+                    { q: "¿Qué elemento pertenece a la comunicación no verbal vocal o paralenguaje?", opts: ["La postura con brazos abiertos", "El contacto ocular cercano", "La prosodia, el timbre y el ritmo", "El tipo de prenda de vestir"], ans: 3 },
+                    { q: "¿Qué se recomienda respecto a la mirada dentro de la kinésica?", opts: ["Mantener contacto ocular con expresión empática", "Mirar fijamente sin parpadear nunca", "Evitar siempre mirar a los ojos", "Mirar por encima del hombro del otro"], ans: 0 },
+                    { q: "¿Qué significa respetar la zona de seguridad en la proxémica?", opts: ["Alejarse sin escuchar lo que dice", "Ajustar la cercanía sin invadir su espacio", "Imponer siempre una distancia mínima", "Evitar cualquier trato cercano"], ans: 1 },
+                    { q: "¿Qué puede favorecer o dificultar la aceptación en grupos según el punto 2.4.2?", opts: ["La cantidad de preguntas de un test", "El número de páginas de un tema", "La apariencia personal y el cuidado", "El horario de apertura del centro"], ans: 2 },
+                    { q: "¿Qué técnica de feedback consiste en pedir que se repita o amplíe algo no entendido?", opts: ["Cambiar de tema sin preguntar", "Afirmar que se ha entendido todo", "Dar una orden sin dar explicaciones", "Solicitar repetición o ampliación"], ans: 3 },
+                    { q: "¿En qué consiste la empatía según el apartado 2.4.3?", opts: ["Entender emociones desde la perspectiva ajena", "Sentir exactamente igual en todo momento", "Juzgar la conducta sin escuchar", "Evitar ponerse en el lugar del otro"], ans: 0 },
+                    { q: "¿Qué puede ocurrir si el profesional se identifica en exceso con el problema del otro?", opts: ["Mejora la objetividad de la ayuda", "Puede perder distancia para ayudar bien", "Se elimina cualquier contagio emocional", "Aumenta la claridad de las normas"], ans: 1 },
+                    { q: "¿Qué caracteriza a la conducta pasivo-agresiva en el trato cotidiano?", opts: ["Expresa desacuerdo con total franqueza", "Mantiene la calma y cede con gusto", "Usa sarcasmo o indirectas hostiles", "Pide ayuda de forma directa y clara"], ans: 2 },
+                    { q: "¿Qué se busca al trabajar la gestión de emociones e impulsos en la asertividad?", opts: ["Responder con agresividad a ataques", "Callar por miedo a equivocarse", "Evitar cualquier diálogo con el grupo", "Mantener firmeza y calma ante ataques"], ans: 3 },
+                    { q: "¿Cuál es una característica de la disciplina punitiva tradicional frente a la positiva?", opts: ["Suele generar resentimiento o rebeldía", "Favorece siempre la motivación interna", "Se basa en el acompañamiento emocional", "Propone conductas alternativas positivas"], ans: 0 },
+                    { q: "¿En qué consiste el coste de respuesta como técnica de reducción de conductas?", opts: ["Elogiar la conducta alternativa deseada", "Retirar algo agradable tras la conducta", "Ignorar por completo el comportamiento", "Repetir la acción correcta varias veces"], ans: 1 },
+                    { q: "¿Qué caracteriza al tiempo fuera positivo dentro de la disciplina positiva?", opts: ["Aislar a la persona a solas sin apoyo", "Imponer una sanción sin diálogo previo", "Retirarse juntos a un espacio calmado", "Eliminar todas las actividades del día"], ans: 2 },
+                    { q: "¿En qué consiste el refuerzo de conductas incompatibles?", opts: ["Castigar cada error con un grito", "Dejar sin respuesta la conducta adecuada", "Retirar el apoyo tras un buen gesto", "Reforzar conducta incompatible y no la otra"], ans: 3 }
+                ],
+                teoria: [
+                    { q: "Explica la diferencia entre el tiempo fuera tradicional y el tiempo fuera positivo en el marco de la disciplina positiva.", ans: "El tiempo fuera o aislamiento tradicional consiste en retirar a la persona de una situación agradable cuando muestra una conducta desadaptada. En cambio, el tiempo fuera positivo (disciplina positiva) implica que la retirada de la actividad se realiza conjuntamente entre la persona usuaria y el profesional hacia un entorno relajado para hablar de lo ocurrido y acompañar emocionalmente ante ansiedad, rabia, tristeza o frustración." },
+                    { q: "Define la sobrecorrección y explica sus dos elementos poniendo un ejemplo cotidiano.", ans: "La sobrecorrección combina dos elementos: la restitución de los efectos de la conducta inadecuada (reparar o limpiar lo causado) y la práctica positiva o repetición correcta de la conducta. Por ejemplo, si alguien tira una bandeja de comida, recoge y limpia lo manchado (restitución) y vuelve a coger la bandeja y actuar correctamente (práctica positiva)." },
+                    { q: "Explica las diferencias entre castigo positivo, coste de respuesta, extinción y refuerzo de conductas incompatibles.", ans: "El castigo positivo aplica una consecuencia aversiva inmediata (poco usado, solo en situaciones graves como agresiones o autolesiones); el coste de respuesta retira algo agradable tras la conducta inadecuada; la extinción ignora la conducta para no reforzarla con atención; y el refuerzo de conductas incompatibles premia conductas incompatibles con la inadecuada (p. ej., atender cuando pide bien y no reforzar cuando grita)." },
+                    { q: "¿Por qué el documento advierte que la asertividad no equivale a tener siempre la razón?", ans: "Porque ser asertivo significa expresar los propios pensamientos, emociones y opiniones con libertad, seguridad y respeto hacia los demás, sin temor a equivocarse y reconociendo que uno puede estar errado, en lugar de imponer una postura o creerse infalible." }
+                ]
+            },
+            6: {
+                test: [
+                    { q: "¿Qué relación se señala entre las relaciones cotidianas y la organización cerebral?", opts: ["Influyen en la organización y plasticidad", "No producen cambios en el cerebro", "Solo actúan en situaciones de crisis", "Dependen de la memoria a largo plazo"], ans: 0 },
+                    { q: "¿Qué facilita el entorno cuidado y la sintonía entre técnico y usuario?", opts: ["Mayor rigidez en las normas del centro", "Seguridad y mejor funcionamiento global", "Menor implicación de la persona", "Aumento de conflictos en las rutinas"], ans: 1 },
+                    { q: "¿Qué se evita al practicar la anticipación antes de un cambio?", opts: ["Explicar el sentido de la actividad", "Escuchar las dudas de la persona", "La incertidumbre y los bloqueos", "El respeto a los límites establecidos"], ans: 2 },
+                    { q: "¿Qué incluye el área de los componentes cognitivos de las habilidades sociales?", opts: ["El tono de voz y el ritmo al hablar", "La postura y los gestos de las manos", "La distancia de seguridad interpersonal", "Interpretar la realidad y resolver problemas"], ans: 3 },
+                    { q: "¿Qué resulta imprescindible al emitir una instrucción verbal a una persona dependiente?", opts: ["Verificar que ha oído y comprendido", "Usar palabras difíciles sin explicar", "Hablar muy rápido para terminar antes", "Evitar repetir si hay dudas"], ans: 0 },
+                    { q: "¿Qué puede hacer la comunicación no verbal junto al mensaje hablado?", opts: ["Borrar por completo el significado", "Enfatizar, sustituir o contradecirlo", "Evitar cualquier contacto visual", "Sustituir las normas de convivencia"], ans: 1 },
+                    { q: "¿Qué se busca al cuidar el volumen y la fluidez del paralenguaje?", opts: ["Impresionar con un tono muy alto", "Mantener pausas largas sin sentido", "Facilitar la comprensión y el interés", "Hablar sin articular las palabras"], ans: 2 },
+                    { q: "¿Qué elemento forma parte de la kinésica o lenguaje corporal?", opts: ["El olor o textura de un objeto", "El importe de una ficha canjeable", "La fecha de una sesión individual", "La expresión facial y la postura"], ans: 3 },
+                    { q: "¿Qué busca la proxémica efectiva en la relación de ayuda?", opts: ["Cercanía respetuosa sin invadir espacio", "Mantener siempre distancia máxima", "Acercarse sin atender al malestar", "Evitar el diálogo frente a frente"], ans: 0 },
+                    { q: "¿Qué dimensión engloba el vestido, la higiene y el peinado?", opts: ["La proxémica o distancia espacial", "La apariencia personal", "El ciclo pensamiento-acción", "La economía de fichas"], ans: 1 },
+                    { q: "¿Qué consigue el parafraseo durante una conversación?", opts: ["Interrumpir para cambiar de asunto", "Imponer la opinión del profesional", "Comprobar que se entiende lo expresado", "Evitar hacer preguntas aclaratorias"], ans: 2 },
+                    { q: "¿Qué facilita la empatía al aceptar perspectivas diferentes?", opts: ["Cerrar el debate sin escuchar", "Aumentar la rigidez ante el cambio", "Limitar las opciones disponibles", "Equilibrar el propio punto de vista"], ans: 3 },
+                    { q: "¿Qué diferencia clave separa la empatía de la simpatía en el texto?", opts: ["La simpatía puede implicar vivir el problema", "La empatía exige no mostrar afecto", "La simpatía impide escuchar al otro", "No existe diferencia en el trato"], ans: 0 },
+                    { q: "¿Qué significa gestionar bien la ecopatía en el trabajo diario?", opts: ["Absorber todo el malestar del grupo", "Poner límites sanos ante el contagio", "Responder con sarcasmo o frialdad", "Rechazar las emociones de los demás"], ans: 1 },
+                    { q: "¿Qué distingue a la conducta agresiva en una relación interpersonal?", opts: ["Busca acuerdos equilibrados siempre", "Calla deseos por temor al conflicto", "Ataca o infravalora a los demás", "Expresa dudas con tranquilidad"], ans: 2 },
+                    { q: "¿Qué rasgo define a una persona con conducta pasiva o inhibida?", opts: ["Defiende su postura con firmeza", "Usa ironía para mostrar enfado", "Exige sus derechos sin escuchar", "No expresa lo que quiere por temor"], ans: 3 },
+                    { q: "¿Qué actitud se fomenta al expresar opiniones minoritarias con asertividad?", opts: ["Exponerlas sin enfadarse ni frustrarse", "Ocultarlas para evitar toda opinión", "Imponerlas a la fuerza al grupo", "Sentirse culpable por opinar distinto"], ans: 0 },
+                    { q: "¿Qué se busca en la disciplina positiva al corregir una conducta?", opts: ["Generar miedo o humillación", "Acompañar y orientar hacia mejoras", "Ignorar siempre las emociones", "Aplicar castigos sin explicar"], ans: 1 },
+                    { q: "¿Cuándo se aplica de forma muy restringida el castigo positivo?", opts: ["Ante cualquier pequeño despiste", "En todas las rutinas de higiene", "En situaciones graves excepcionales", "Como primera opción en cualquier caso"], ans: 2 },
+                    { q: "¿Qué ocurre si se ignora una conducta reforzada por la atención ajena?", opts: ["Aumenta la recompensa social", "Se bloquea la comunicación verbal", "Se exige una disculpa inmediata", "Puede extinguirse al faltar el refuerzo"], ans: 3 }
+                ],
+                teoria: [
+                    { q: "Explica cómo se relacionan la empatía, la simpatía y la ecopatía en el acompañamiento a personas en situación de dependencia.", ans: "La empatía permite entender las emociones y vivencias de la otra persona desde su perspectiva, enriqueciendo la comprensión y la búsqueda de soluciones. La simpatía es una inclinación afectiva que, si se lleva a identificarse y vivir los problemas como propios, puede restar objetividad para ayudar. La ecopatía (Luis González de Rivera, 2004) aporta el manejo equilibrado del contagio emocional poniendo límites sanos para no verse desbordado ni manipulado." },
+                    { q: "Resume los tres componentes de las habilidades sociales (2.1.1) y cómo se vinculan con la competencia social.", ans: "La competencia social activa el ciclo pensamiento-emoción-acción y requiere dominar tres componentes: conductuales o de acción (forma de comportarse, competencia comunicativa y conducta predominante), emocionales (emociones, sentimientos, afectos, estado de ánimo y autoestima) y cognitivos o psicológicos (percibir, procesar y utilizar información)." },
+                    { q: "Describe las técnicas de modificación de conducta orientadas a incrementar o perfeccionar conductas (2.6.1) y sus pautas de aplicación.", ans: "Se centran en los refuerzos, destacando el refuerzo positivo (consecuencia agradable tras una conducta deseada: social, material, de actividades o canjeable, como la economía de fichas). Debe ajustarse a los intereses de la persona sin saturar, aplicarse de inmediato tras la conducta y pasar de refuerzo continuo a intermitente y luego a desvanecimiento paulatino." },
+                    { q: "Explica en qué consisten el modelado, el moldeado y el encadenamiento (2.6.2) y cuándo conviene utilizar cada uno.", ans: "El modelado consiste en observar e imitar a un modelo creíble siguiendo 5 pasos; el moldeado refuerza aproximaciones sucesivas hacia una conducta difícil o nueva con apoyos como instigadores y guía física; y el encadenamiento descompone una conducta compleja en pasos sencillos para enlazarlos en orden cuando las subconductas ya existen pero no se conectan bien." }
+                ]
+            }
+        };
+
+        let modeloActivo = null;
+
+        function iniciarModelo(numModelo) {
+            modeloActivo = numModelo;
+            const datos = modelosData[numModelo];
+
+            document.getElementById('modelSelection').classList.add('hidden');
+            document.getElementById('examPanel').classList.remove('hidden');
+            document.getElementById('resultBox').classList.add('hidden');
+
+            document.getElementById('pageTitle').textContent = `Modelo ${numModelo} · Evaluación 2`;
+            document.getElementById('pageSubtitle').textContent = 'Responde las 20 preguntas tipo test (puntuables) y consulta las 4 preguntas teóricas con su botón de respuesta.';
+            document.getElementById('examHeading').textContent = `Modelo ${numModelo} — 20 preguntas tipo test + 4 preguntas teóricas`;
+
+            let html = '<h3 class="section-heading">Parte I. Preguntas tipo test (20 preguntas · Puntuables)</h3>';
+
+            datos.test.forEach((item, idx) => {
+                html += `<article class="question-box">
+                    <h3>${idx + 1}. ${item.q}</h3>
+                    <div class="options-list">`;
+                item.opts.forEach((opt, oIdx) => {
+                    const letra = String.fromCharCode(65 + oIdx);
+                    html += `<label class="option-label">
+                        <input type="radio" name="test_q_${idx}" value="${oIdx}">
+                        <span><strong>${letra})</strong> ${opt}</span>
+                    </label>`;
+                });
+                html += `</div></article>`;
+            });
+
+            html += '<h3 class="section-heading theory-title">Parte II. Preguntas teóricas (4 preguntas · No contabilizan en la puntuación del test)</h3>';
+
+            datos.teoria.forEach((tItem, tIdx) => {
+                html += `<article class="question-box">
+                    <h3>Teórica ${tIdx + 1}. ${tItem.q}</h3>
+                    <button type="button" class="btn-reveal" onclick="alternarRespuesta(${tIdx})">👁️ Ver respuesta</button>
+                    <div id="resp_teorica_${tIdx}" class="theory-answer hidden">
+                        <strong>Respuesta:</strong> ${tItem.ans}
+                    </div>
+                </article>`;
+            });
+
+            document.getElementById('examForm').innerHTML = html;
+            document.getElementById('examPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function alternarRespuesta(tIdx) {
+            const caja = document.getElementById(`resp_teorica_${tIdx}`);
+            caja.classList.toggle('hidden');
+        }
+
+        function corregirTest() {
+            if (!modeloActivo) return;
+            const preguntasTest = modelosData[modeloActivo].test;
+            let aciertos = 0;
+            let fallos = 0;
+            let sinResponder = 0;
+
+            preguntasTest.forEach((p, idx) => {
+                const marcada = document.querySelector(`input[name="test_q_${idx}"]:checked`);
+                if (!marcada) {
+                    sinResponder++;
+                } else if (parseInt(marcada.value, 10) === p.ans) {
+                    aciertos++;
+                } else {
+                    fallos++;
+                }
+            });
+
+            const totalTest = preguntasTest.length;
+            const notaSobre10 = ((aciertos / totalTest) * 10).toFixed(2);
+
+            const resultBox = document.getElementById('resultBox');
+            document.getElementById('resultTitle').textContent = `Resultado del Modelo ${modeloActivo} (solo preguntas tipo test)`;
+            document.getElementById('resultDetails').innerHTML = `
+                ✅ <strong>Aciertos:</strong> ${aciertos} / ${totalTest}<br>
+                ❌ <strong>Errores:</strong> ${fallos}<br>
+                ⚪ <strong>Sin responder:</strong> ${sinResponder}<br>
+                📌 <em>Las 4 preguntas teóricas no se contabilizan en esta puntuación.</em><br>
+                ⭐ <strong>Calificación del test:</strong> <strong>${notaSobre10} / 10</strong>
+            `;
+
+            resultBox.classList.remove('hidden');
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function volverASelector() {
+            modeloActivo = null;
+            document.getElementById('examPanel').classList.add('hidden');
+            document.getElementById('resultBox').classList.add('hidden');
+            document.getElementById('modelSelection').classList.remove('hidden');
+            document.getElementById('pageTitle').textContent = 'Pon a prueba tus conocimientos';
+            document.getElementById('pageSubtitle').textContent = 'Elige uno de los 6 modelos de prueba. Cada modelo incluye 20 preguntas tipo test puntuables y 4 preguntas teóricas con respuesta desplegable.';
+        }
+    </script>
+</body>
+</html>
