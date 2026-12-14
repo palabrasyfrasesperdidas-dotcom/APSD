@@ -329,21 +329,77 @@
             border: 2px solid #d5be9b;
             border-radius: 12px;
             padding: 24px;
-            text-align: center;
+            text-align: left;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
         }
 
         .result-box h2 {
             font-size: 1.45em;
             color: #2d1e12;
+            text-align: center;
+        }
+
+        .result-summary {
+            text-align: center;
         }
 
         .result-details {
             font-size: 1.02em;
             line-height: 1.65;
+        }
+
+        .failures-section {
+            margin-top: 8px;
+            padding-top: 16px;
+            border-top: 2px dashed #d5be9b;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .failures-section h3 {
+            font-size: 1.15em;
+            color: #2d1e12;
+        }
+
+        .failure-card {
+            background: #ffffff;
+            border: 1px solid #e2cbb0;
+            border-left: 5px solid #c62828;
+            border-radius: 8px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.94em;
+            line-height: 1.45;
+        }
+
+        .failure-question {
+            font-weight: 700;
+            color: #1f1f1f;
+        }
+
+        .failure-wrong {
+            color: #b71c1c;
+            font-weight: 600;
+        }
+
+        .failure-right {
+            color: #1b5e20;
+            font-weight: 600;
+        }
+
+        .no-failures-msg {
+            background: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+            color: #1b5e20;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 700;
         }
 
         .back-nav {
@@ -474,7 +530,8 @@
 
             <div id="resultBox" class="result-box hidden">
                 <h2 id="resultTitle"></h2>
-                <div id="resultDetails" class="result-details"></div>
+                <div id="resultDetails" class="result-details result-summary"></div>
+                <div id="failuresContainer" class="failures-section"></div>
                 <div class="actions-row" style="justify-content: center;">
                     <button type="button" class="btn-primary" onclick="volverASelector()">🔄 Elegir otro modelo</button>
                 </div>
@@ -554,7 +611,7 @@
                     { q: "Resume los fundamentos neurocientíficos expuestos al inicio del documento a partir de Rafael Benito y su obra 'Cerebros moldeando otros cerebros'.", ans: "Las habilidades sociales favorecen conductas adaptativas y positivas. Según Rafael Benito, las interacciones cotidianas —especialmente durante las ABVD— influyen en la plasticidad cerebral: un buen trato constante y respetuoso modifica respuestas cerebrales, fortalece la resiliencia y la estabilidad emocional y, mediante una relación de sintonía y un entorno cuidado, aporta seguridad y mejora el funcionamiento emocional, cognitivo y relacional." },
                     { q: "Explica cómo funciona el ciclo pensamiento - emoción - acción y qué papel tiene cada uno de los tres componentes de las habilidades sociales.", ans: "La competencia social activa el ciclo pensamiento-emoción-acción: cómo interpretamos una situación (pensamiento) influye en lo que sentimos (emoción) y en cómo actuamos (acción), retroalimentándose. Los componentes conductuales definen la respuesta y competencia comunicativa; los emocionales abarcan sentimientos, estado de ánimo y autoestima; y los cognitivos comprenden percibir, procesar y utilizar información." },
                     { q: "Detalla las pautas de comunicación verbal y las cuatro dimensiones de la comunicación no verbal recogidas en el apartado 2.4.", ans: "En comunicación verbal hay que adaptar el léxico y la gramática a las capacidades de la persona y comprobar la comprensión mediante feedback. En comunicación no verbal destacan: 1) paralenguaje (calidad de voz, prosodia, fluidez y vocalizaciones), 2) kinésica (mirada, expresión facial, gestos y postura), 3) proxémica (distancia efectiva respetando la zona de seguridad) y 4) apariencia personal (higiene, vestido y peinado)." },
-                    { q: "Describe los cuatro modelos o estilos de conducta interpersonal (2.5.1) y aclara qué implica la asertividad.", ans: "Los cuatro estilos son: asertivo (expresa pensamientos y emociones con seguridad y respeto mutuo), agresivo (impone criterios mediante ataques o falta de respeto), pasivo o inhibido (calla deseos e intereses por inseguridad o temor) y pasivo-agresivo (expresa hostilidad de forma indirecta, como sarcasmo o segundas intenciones). La asertividad no significa tener siempre razón, sino expresar la propia postura sin temor, respetando a los demás y aceptando poder equivocarse." }
+                    { q: "Describe los cuatro modelos o estilos de conducta interpersonal (2.5.1) y aclara qué implica la asertividad.", ans: "Los cuatro estilos son: asertivo (expresa pensamientos y emociones con seguridad y respeto mutuo), agresivo (impone criterios mediante ataques o falta de respeto), pasivo o inhibido (calla deseos e intereses por inseguridad o temor) y pasivo-agresivo (expresa hostilidad de forma indirecta, como sarcasmo o segundas intenciones). La asertividad no significa tener siempre la razón, sino expresar la propia postura sin temor, respetando a los demás y aceptando poder equivocarse." }
                 ]
             },
             3: {
@@ -736,15 +793,29 @@
             let aciertos = 0;
             let fallos = 0;
             let sinResponder = 0;
+            const preguntasFalladas = [];
 
             preguntasTest.forEach((p, idx) => {
                 const marcada = document.querySelector(`input[name="test_q_${idx}"]:checked`);
+                const letraCorrecta = String.fromCharCode(65 + p.ans);
+                const textoCorrecto = `${letraCorrecta}) ${p.opts[p.ans]}`;
+
                 if (!marcada) {
                     sinResponder++;
-                } else if (parseInt(marcada.value, 10) === p.ans) {
-                    aciertos++;
                 } else {
-                    fallos++;
+                    const elegidaIdx = parseInt(marcada.value, 10);
+                    if (elegidaIdx === p.ans) {
+                        aciertos++;
+                    } else {
+                        fallos++;
+                        const letraElegida = String.fromCharCode(65 + elegidaIdx);
+                        preguntasFalladas.push({
+                            numero: idx + 1,
+                            pregunta: p.q,
+                            elegida: `${letraElegida}) ${p.opts[elegidaIdx]}`,
+                            correcta: textoCorrecto
+                        });
+                    }
                 }
             });
 
@@ -760,6 +831,26 @@
                 📌 <em>Las 4 preguntas teóricas no se contabilizan en esta puntuación.</em><br>
                 ⭐ <strong>Calificación del test:</strong> <strong>${notaSobre10} / 10</strong>
             `;
+
+            const failuresContainer = document.getElementById('failuresContainer');
+            if (preguntasFalladas.length === 0) {
+                failuresContainer.innerHTML = `
+                    <h3>Revisión de fallos</h3>
+                    <div class="no-failures-msg">¡No has fallado ninguna pregunta respondida en este modelo!</div>
+                `;
+            } else {
+                let fallosHtml = `<h3>Revisión de preguntas falladas (${preguntasFalladas.length})</h3>`;
+                preguntasFalladas.forEach((f) => {
+                    fallosHtml += `
+                        <div class="failure-card">
+                            <div class="failure-question">Pregunta ${f.numero}: ${f.pregunta}</div>
+                            <div class="failure-wrong">❌ Respuesta elegida: ${f.elegida}</div>
+                            <div class="failure-right">✅ Respuesta correcta: ${f.correcta}</div>
+                        </div>
+                    `;
+                });
+                failuresContainer.innerHTML = fallosHtml;
+            }
 
             resultBox.classList.remove('hidden');
             resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
