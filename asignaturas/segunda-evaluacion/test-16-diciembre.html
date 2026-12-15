@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevos modelos test · Examen 16 de diciembre - Apoyo y atención psicosocial</title>
+    <style>
+        :root {
+            --board-frame: #4a3525;
+            --board-frame-light: #634832;
+            --bg-board: #25342c;
+            --text-chalk: #f4f4f0;
+            --postit-yellow: #fff3a8;
+            --postit-blue: #a0c4ff;
+            --postit-mint: #b9fbc0;
+            --postit-peach: #ffd6a5;
+            --postit-purple: #e2d9f3;
+            --postit-pink: #ffc6ff;
+            --text-dark: #252525;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #1c1917;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 18px;
+        }
+
+        .corkboard-container {
+            width: 100%;
+            max-width: 1120px;
+            background-color: #b88b5a;
+            background-image:
+                radial-gradient(rgba(82, 50, 22, 0.24) 1.2px, transparent 1.2px),
+                radial-gradient(rgba(255, 238, 204, 0.18) 1px, transparent 1px),
+                linear-gradient(145deg, #c39665 0%, #b38452 55%, #a57746 100%);
+            background-size: 18px 18px, 27px 27px, 100% 100%;
+            background-position: 0 0, 9px 13px, 0 0;
+            border: 14px solid var(--board-frame);
+            outline: 3px solid var(--board-frame-light);
+            border-radius: 18px;
+            padding: 30px 24px;
+            box-shadow:
+                inset 0 0 55px rgba(45, 25, 10, 0.55),
+                0 16px 38px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .header-card {
+            background: linear-gradient(165deg, #fffaf0 0%, #f4e7cf 100%);
+            color: #2d1e12;
+            border: 2px solid #d5be9b;
+            border-bottom: 6px solid #c6aa82;
+            border-radius: 14px;
+            padding: 20px 24px;
+            box-shadow:
+                0 10px 22px rgba(36, 20, 8, 0.34),
+                inset 0 2px 3px rgba(255, 255, 255, 0.9);
+        }
+
+        .course-tag {
+            display: inline-block;
+            font-size: 0.85em;
+            font-weight: 800;
+            color: #3b7a5e;
+            background: #e8f3ee;
+            border: 1px solid #bcd6ca;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .header-card h1 {
+            font-size: 1.95em;
+            line-height: 1.2;
+            font-weight: 800;
+            color: #2d1e12;
+        }
+
+        .header-card p {
+            font-size: 0.96em;
+            color: #4f3b2a;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        /* PANTALLA INTERMEDIA DE MODELOS */
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            perspective: 1100px;
+        }
+
+        .model-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 22px 20px;
+            min-height: 165px;
+            color: var(--text-dark);
+            border-radius: 4px 4px 18px 4px;
+            border-right: 5px solid rgba(0, 0, 0, 0.13);
+            border-bottom: 7px solid rgba(0, 0, 0, 0.2);
+            box-shadow:
+                0 10px 18px rgba(0, 0, 0, 0.35),
+                inset 0 2px 4px rgba(255, 255, 255, 0.65);
+            transition: transform 0.24s ease, box-shadow 0.24s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .model-card::before {
+            content: "";
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, #ff9e80, #b71c1c 75%);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .model-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 18px 26px rgba(0, 0, 0, 0.45);
+        }
+
+        .model-card h2 {
+            font-size: 1.25em;
+            font-weight: 800;
+            margin-top: 8px;
+            margin-bottom: 6px;
+        }
+
+        .model-card p {
+            font-size: 0.9em;
+            line-height: 1.38;
+        }
+
+        .model-cta {
+            margin-top: 14px;
+            font-size: 0.88em;
+            font-weight: 800;
+        }
+
+        .m-1 { background: linear-gradient(160deg, #d7ffe0 0%, var(--postit-mint) 100%); }
+        .m-2 { background: linear-gradient(160deg, #fff9c4 0%, var(--postit-yellow) 100%); }
+        .m-3 { background: linear-gradient(160deg, #c7deff 0%, var(--postit-blue) 100%); }
+        .m-4 { background: linear-gradient(160deg, #ffe5c2 0%, var(--postit-peach) 100%); }
+        .m-5 { background: linear-gradient(160deg, #efeaff 0%, var(--postit-purple) 100%); }
+        .m-6 { background: linear-gradient(160deg, #ffe2ff 0%, var(--postit-pink) 100%); }
+
+        /* ZONA DEL EXAMEN */
+        .exam-panel {
+            background-color: var(--bg-board);
+            color: var(--text-chalk);
+            border: 4px solid var(--board-frame);
+            border-radius: 14px;
+            padding: 24px 20px;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55), 0 10px 24px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .exam-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.22);
+        }
+
+        .exam-topbar h2 {
+            font-size: 1.45em;
+            color: var(--postit-mint);
+        }
+
+        .section-heading {
+            font-size: 1.18em;
+            font-weight: 800;
+            color: var(--postit-yellow);
+            margin-top: 4px;
+            margin-bottom: 4px;
+            padding-left: 10px;
+            border-left: 4px solid var(--postit-mint);
+        }
+
+        .question-box {
+            background: rgba(255, 250, 240, 0.97);
+            color: var(--text-dark);
+            padding: 18px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .question-box h3 {
+            font-size: 1em;
+            line-height: 1.45;
+            font-weight: 700;
+            color: #1f1f1f;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.93em;
+            line-height: 1.35;
+            cursor: pointer;
+            padding: 7px 9px;
+            border-radius: 6px;
+            transition: background 0.15s ease;
+        }
+
+        .option-label:hover {
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        .option-label input[type="radio"] {
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .btn-primary {
+            background-color: var(--postit-mint);
+            color: var(--text-dark);
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 0.98em;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .btn-secondary {
+            background-color: var(--board-frame);
+            color: var(--text-chalk);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.92em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            opacity: 0.88;
+        }
+
+        .result-box {
+            background: #fffaf0;
+            color: var(--text-dark);
+            border: 2px solid #d5be9b;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: left;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .result-box h2 {
+            font-size: 1.45em;
+            color: #2d1e12;
+            text-align: center;
+        }
+
+        .result-summary {
+            text-align: center;
+        }
+
+        .result-details {
+            font-size: 1.02em;
+            line-height: 1.65;
+        }
+
+        .failures-section {
+            margin-top: 8px;
+            padding-top: 16px;
+            border-top: 2px dashed #d5be9b;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .failures-section h3 {
+            font-size: 1.15em;
+            color: #2d1e12;
+        }
+
+        .failure-card {
+            background: #ffffff;
+            border: 1px solid #e2cbb0;
+            border-left: 5px solid #c62828;
+            border-radius: 8px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.94em;
+            line-height: 1.45;
+        }
+
+        .failure-question {
+            font-weight: 700;
+            color: #1f1f1f;
+        }
+
+        .failure-wrong {
+            color: #b71c1c;
+            font-weight: 600;
+        }
+
+        .failure-right {
+            color: #1b5e20;
+            font-weight: 600;
+        }
+
+        .no-failures-msg {
+            background: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+            color: #1b5e20;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .back-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background: linear-gradient(165deg, #fffaf0 0%, #f2e4c9 100%);
+            color: #2d1e12;
+            text-decoration: none;
+            font-size: 0.94em;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 1.5px solid #d5be9b;
+            border-bottom: 4px solid #c6aa82;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.34);
+        }
+
+        .home-icon {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+            color: #4a3525;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 680px) {
+            .corkboard-container {
+                border-width: 8px;
+                padding: 18px 14px;
+            }
+
+            .header-card h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="corkboard-container">
+        <header class="header-card">
+            <span class="course-tag">Apoyo y atención psicosocial · Examen 16 de diciembre</span>
+            <h1 id="pageTitle">Nuevos modelos test · Examen día 16 de diciembre</h1>
+            <p id="pageSubtitle">Elige uno de los 6 modelos de examen (contenidos desde el punto 2.6.2 hasta el final del temario). Cada modelo consta de 20 preguntas tipo test inéditas.</p>
+        </header>
+
+        <!-- PANTALLA INTERMEDIA: ÍNDICE DE EXÁMENES -->
+        <section id="modelSelection" class="models-grid" aria-label="Modelos de examen del 16 de diciembre">
+            <article class="model-card m-1" onclick="iniciarModelo(1)">
+                <div>
+                    <h2>Modelo 1</h2>
+                    <p>20 preguntas tipo test sobre los apartados 2.6.2 a 2.7.2 del temario.</p>
+                </div>
+                <span class="model-cta">Iniciar Modelo 1 &rarr;</span>
+            </article>
+
+            <article class="model-card m-2" onclick="iniciarModelo(2)">
+                <div>
+                    <h2>Modelo 2</h2>
+                    <p>20 preguntas tipo test sobre los apartados 2.6.2 a 2.7.2 del temario.</p>
+                </div>
+                <span class="model-cta">Iniciar Modelo 2 &rarr;</span>
+            </article>
+
+            <article class="model-card m-3" onclick="iniciarModelo(3)">
+                <div>
+                    <h2>Modelo 3</h2>
+                    <p>20 preguntas tipo test sobre los apartados 2.6.2 a 2.7.2 del temario.</p>
+                </div>
+                <span class="model-cta">Iniciar Modelo 3 &rarr;</span>
+            </article>
+
+            <article class="model-card m-4" onclick="iniciarModelo(4)">
+                <div>
+                    <h2>Modelo 4</h2>
+                    <p>20 preguntas tipo test sobre los apartados 2.6.2 a 2.7.2 del temario.</p>
+                </div>
+                <span class="model-cta">Iniciar Modelo 4 &rarr;</span>
+            </article>
+
+            <article class="model-card m-5" onclick="iniciarModelo(5)">
+                <div>
+                    <h2>Modelo 5</h2>
+                    <p>20 preguntas tipo test sobre los apartados 2.6.2 a 2.7.2 del temario.</p>
+                </div>
+                <span class="model-cta">Iniciar Modelo 5 &rarr;</span>
+            </article>
+
+            <article class="model-card m-6" onclick="iniciarModelo(6)">
+                <div>
+                    <h2>Modelo 6</h2>
+                    <p>20 preguntas tipo test sobre los apartados 2.6.2 a 2.7.2 del temario.</p>
+                </div>
+                <span class="model-cta">Iniciar Modelo 6 &rarr;</span>
+            </article>
+        </section>
+
+        <!-- PANTALLA DEL EXAMEN -->
+        <section id="examPanel" class="exam-panel hidden" aria-label="Desarrollo del examen">
+            <div class="exam-topbar">
+                <h2 id="examHeading">Modelo X</h2>
+                <button type="button" class="btn-secondary" onclick="volverASelector()">&larr; Volver al índice de exámenes</button>
+            </div>
+
+            <form id="examForm"></form>
+
+            <div class="actions-row">
+                <button type="button" class="btn-primary" onclick="corregirTest()">📊 Corregir examen</button>
+                <button type="button" class="btn-secondary" onclick="volverASelector()">&larr; Volver al índice de exámenes</button>
+            </div>
+
+            <div id="resultBox" class="result-box hidden">
+                <h2 id="resultTitle"></h2>
+                <div id="resultDetails" class="result-details result-summary"></div>
+                <div id="failuresContainer" class="failures-section"></div>
+                <div class="actions-row" style="justify-content: center;">
+                    <button type="button" class="btn-primary" onclick="volverASelector()">🔄 Volver al índice de exámenes</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVEGACIÓN INFERIOR -->
+        <nav class="back-nav" aria-label="Navegación de retorno">
+            <button type="button" id="btnBackExamsNav" class="back-btn hidden" onclick="volverASelector()">
+                <span>&larr; Volver al índice de exámenes</span>
+            </button>
+            <a href="index.html" class="back-btn">
+                <span>&larr; Volver al índice de Evaluación 2</span>
+            </a>
+            <a href="../../index.html" class="back-btn">
+                <svg class="home-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 3.172L2.5 11.7H5.5V20.5H10.5V14.5H13.5V20.5H18.5V11.7H21.5L12 3.172Z"/>
+                </svg>
+                <span>Volver al índice general</span>
+            </a>
+        </nav>
+    </main>
+
+    <script>
+        const modelosData = {
+            1: [
+                { q: "¿En qué se basa fundamentalmente la técnica del modelado para adquirir conductas?", opts: ["En observar e imitar a un modelo adecuado", "En retirar premios tras cada error cometido", "En castigar las conductas poco adaptadas", "En descomponer rutinas en pasos aislados"], ans: 0 },
+                { q: "¿Qué requisito debe reunir la persona que actúa como modelo en el modelado?", opts: ["Ser completamente ajena al entorno diario", "Resultar influyente o creíble para el usuario", "Aplicar sanciones tras cada ensayo fallido", "Evitar cualquier refuerzo durante la práctica"], ans: 1 },
+                { q: "¿Cuál es el tercer paso del procedimiento en cinco fases del modelado?", opts: ["Retirada brusca de toda ayuda verbal", "Definición escrita del objetivo final", "Imitación del usuario con refuerzo positivo", "Evaluación final sin ensayos previos"], ans: 2 },
+                { q: "¿En qué consiste la técnica del moldeado en modificación de conducta?", opts: ["En copiar exactamente los gestos de un par", "En ignorar las conductas que resultan molestas", "En reparar los daños causados tras un enfado", "En reforzar aproximaciones sucesivas a la meta"], ans: 3 },
+                { q: "¿Para qué tipo de conductas está especialmente indicado el moldeado?", opts: ["Para conductas ausentes o muy complejas", "Para conductas ya consolidadas en exceso", "Para extinguir gritos en espacios comunes", "Para sancionar agresiones graves en el centro"], ans: 0 },
+                { q: "¿Qué función cumplen los instigadores o incitadores durante el aprendizaje?", opts: ["Sustituyen de forma permanente la acción", "Inician la respuesta y facilitan acercarse", "Penalizan los intentos poco precisos", "Evalúan la memoria tras finalizar el curso"], ans: 1 },
+                { q: "¿En qué consiste la ayuda denominada guía física en rehabilitación motora?", opts: ["En mostrar fotografías de una tarea diaria", "En retirar al usuario de una sala ruidosa", "En provocar físicamente el movimiento buscado", "En entregar fichas canjeables al terminar"], ans: 2 },
+                { q: "¿Cuándo resulta especialmente útil aplicar la técnica del encadenamiento?", opts: ["Cuando no existe ninguna subconducta previa", "Cuando hay que frenar una agresión física", "Cuando sobra motivación y faltan sanciones", "Cuando las subconductas existen sin enlazarse"], ans: 3 },
+                { q: "¿Qué busca priorizar la disciplina positiva frente a la disciplina punitiva?", opts: ["Acompañar emocionalmente y dar alternativas", "Imponer autoridad mediante castigos firmes", "Generar temor para evitar futuros errores", "Aislar al usuario sin explicar los motivos"], ans: 0 },
+                { q: "¿En qué situaciones extraordinarias queda limitado el uso del castigo positivo?", opts: ["En pequeños despistes durante las comidas", "En conductas graves como agresiones o autolesiones", "En olvidos al ordenar objetos personales", "En demoras leves al acudir a una actividad"], ans: 1 },
+                { q: "¿En qué consiste exactamente la técnica del coste de respuesta?", opts: ["En añadir una tarea física tras un desacuerdo", "En repetir diez veces una conducta correcta", "En retirar un objeto o situación agradable", "En ignorar por completo una llamada verbal"], ans: 2 },
+                { q: "¿Para qué tipo de conductas resulta útil aplicar la extinción?", opts: ["Para conductas que ponen en riesgo la vida", "Para aprendizajes motores nuevos y complejos", "Para fomentar el saludo cordial al llegar", "Para conductas mantenidas por atención o risas"], ans: 3 },
+                { q: "¿Cómo se desarrolla el tiempo fuera positivo dentro de la disciplina positiva?", opts: ["Retirándose juntos a un espacio calmado", "Encerrando a la persona sola en su cuarto", "Quitando puntos sin dialogar sobre lo ocurrido", "Prohibiendo salir al patio durante una semana"], ans: 0 },
+                { q: "¿Qué implica el refuerzo de conductas incompatibles para reducir una conducta?", opts: ["Sancionar ambas conductas con igual firmeza", "Premiar la conducta opuesta e ignorar la otra", "Aplicar refuerzos antes de iniciar la acción", "Suspender toda atención durante toda la jornada"], ans: 1 },
+                { q: "¿Qué dos elementos combina la técnica de la sobrecorrección?", opts: ["Extinción verbal y aislamiento prolongado", "Modelado grupal y retirada de actividades", "Restitución de efectos y práctica positiva", "Castigo inmediato y registro por escrito"], ans: 2 },
+                { q: "¿Cómo se define un conflicto en el apartado 2.7 del temario?", opts: ["Como una falta grave de disciplina interna", "Como un error técnico en el plan de cuidados", "Como una ausencia prolongada sin justificar", "Como un desacuerdo por intereses incompatibles"], ans: 3 },
+                { q: "¿Qué suele generar aceptar cuidados externos de higiene en atención domiciliaria?", opts: ["Sensación de incapacidad y pérdida de control", "Aumento inmediato de la autonomía personal", "Indiferencia total ante la presencia ajena", "Menor necesidad de participar en decisiones"], ans: 0 },
+                { q: "¿Cuál es uno de los tres factores estresantes al ingresar en un centro residencial?", opts: ["Mantener exactamente las mismas rutinas", "Convivir con personas que no se han elegido", "Tener total libertad de horarios sin normas", "Permanecer en el propio domicilio familiar"], ans: 1 },
+                { q: "¿Qué diferencia la mediación de la negociación en la resolución de conflictos?", opts: ["La mediación prescinde del diálogo entre partes", "La negociación requiere siempre un juez externo", "La mediación cuenta con un tercero imparcial", "La negociación impone acuerdos sin cesiones"], ans: 2 },
+                { q: "¿Cuál es la primera etapa de las cuatro fases en la gestión de conflictos?", opts: ["Firma de acuerdos parciales sin revisión", "Intercambio de cesiones de escaso valor", "Propuesta cerrada de sanciones al infractor", "Reconocimiento del conflicto y voluntad de paz"], ans: 3 }
+            ],
+            2: [
+                { q: "¿Qué ocurre en el quinto y último paso del procedimiento del modelado?", opts: ["Desvanecimiento paulatino del refuerzo", "Presentación inicial de la conducta meta", "Sustitución del modelo por otro usuario", "Aumento continuo de premios materiales"], ans: 0 },
+                { q: "¿Cuál es la diferencia esencial entre el modelado y el moldeado?", opts: ["El modelado usa castigos y el moldeado no", "Modelado imita muestra; moldeado aproxima", "El moldeado solo sirve para tareas verbales", "No existe diferencia real entre ambas técnicas"], ans: 1 },
+                { q: "¿Qué ejemplos de instigadores o incitadores se citan en el temario?", opts: ["Sanciones económicas y pérdida de salidas", "Aislamiento en sala y silencio prolongado", "Instrucciones verbales, gestos e imágenes", "Fármacos relajantes y dietas especiales"], ans: 2 },
+                { q: "¿Qué debe hacerse con los instigadores a medida que avanza el aprendizaje?", opts: ["Multiplicarlos para asegurar el resultado", "Mantenerlos fijos de manera indefinida", "Sustituirlos por recriminaciones verbales", "Retirarlos poco a poco para dar autonomía"], ans: 3 },
+                { q: "¿Cómo puede prestarse la guía física durante el entrenamiento de una función?", opts: ["De forma manual o mediante dispositivos", "Únicamente mediante carteles en la pared", "Solo a través de órdenes escritas largas", "Exclusivamente por compañeros de habitación"], ans: 0 },
+                { q: "¿Qué se realiza en la primera fase de aplicación del encadenamiento?", opts: ["Entrenar al azar cada paso sin orden previo", "Especificar conducta final y subconductas", "Retirar todos los apoyos desde el inicio", "Evaluar los conflictos surgidos en el grupo"], ans: 1 },
+                { q: "¿Por qué orden se encadenan las subconductas en la cuarta fase del encadenamiento?", opts: ["Empezando por la última hacia atrás siempre", "Alternando pasos pares e impares al azar", "Empezando por la primera en orden secuencial", "Eligiendo solo las dos más sencillas del día"], ans: 2 },
+                { q: "¿Qué consecuencia negativa suele generar la disciplina punitiva tradicional?", opts: ["Fortalece la autoestima y la cooperación", "Elimina cualquier sentimiento de rebeldía", "Favorece la confianza hacia el profesional", "Genera resentimiento y baja autoestima"], ans: 3 },
+                { q: "¿Cuál de estos objetivos pertenece a la disciplina positiva?", opts: ["No atentar contra la dignidad de la persona", "Aplicar consecuencias aversivas inmediatas", "Crear aversión hacia el entorno terapéutico", "Imponer normas sin explicar sus ventajas"], ans: 0 },
+                { q: "¿Cómo se define el castigo positivo en el apartado 2.6.3?", opts: ["Retirar un capricho tras un mal gesto", "Aplicar una consecuencia aversiva inmediata", "Premiar una conducta opuesta a la molesta", "Ignorar una llamada hecha a gritos"], ans: 1 },
+                { q: "¿Qué ocurre al dejar sin atención una conducta mantenida por risas o miradas?", opts: ["Se consolida como hábito permanente", "Se transforma en una conducta incompatible", "Tiende a desaparecer mediante extinción", "Requiere aplicar sobrecorrección física"], ans: 2 },
+                { q: "¿En qué se diferencia el tiempo fuera tradicional del tiempo fuera positivo?", opts: ["El tradicional incluye diálogo relajado", "El positivo aísla sin contacto profesional", "Ambos aplican exactamente el mismo castigo", "El positivo acompaña y dialoga en calma"], ans: 3 },
+                { q: "¿Qué ejemplo ilustra el refuerzo de conductas incompatibles en el texto?", opts: ["Atender si pide sin gritar e ignorar gritos", "Castigar cada grito retirando la merienda", "Obligar a limpiar el comedor tras un enfado", "Aislar al usuario cada vez que alza la voz"], ans: 0 },
+                { q: "¿Qué acción corresponde a la 'restitución' dentro de la sobrecorrección?", opts: ["Ensayar la forma adecuada cinco veces", "Reparar o limpiar los efectos causados", "Ignorar lo ocurrido y cambiar de actividad", "Entregar una ficha canjeable de premio"], ans: 1 },
+                { q: "¿Qué requisito es indispensable para una gestión positiva de los conflictos?", opts: ["Evitar que las partes expresen intereses", "Delegar siempre la decisión en la dirección", "Voluntad de resolver de forma dialogada", "Imponer una solución única sin escuchar"], ans: 2 },
+                { q: "¿Qué sentimiento provoca la entrada de un profesional en el hogar en domiciliaria?", opts: ["Alivio inmediato sin ninguna incomodidad", "Sensación de mayor privacidad en casa", "Deseo de delegar todas las decisiones", "Intromisión en su intimidad y objetos"], ans: 3 },
+                { q: "¿Cómo se pueden mitigar las reacciones de resistencia en atención domiciliaria?", opts: ["Facilitando que participe en las decisiones", "Limitando su opinión sobre los horarios", "Sustituyendo al usuario en todas las tareas", "Evitando explicar las actividades previstas"], ans: 0 },
+                { q: "¿Qué conductas desadaptadas pueden surgir en residencias por pérdida de control?", opts: ["Colaboración constante y calma absoluta", "Resistencia, gritos, quejas o intentos de fuga", "Aumento espontáneo de la red de amistades", "Aceptación inmediata de todas las normas"], ans: 1 },
+                { q: "¿Qué medida preventiva de conflictos en centros se indica en el punto 2.7.1?", opts: ["Ocultar el reglamento hasta finalizar el mes", "Suprimir los buzones de quejas y sugerencias", "Informar claramente de normas y derechos", "Evitar comunicar incidencias al referente"], ans: 2 },
+                { q: "¿Qué ocurre durante la segunda fase de la gestión de conflictos?", opts: ["Se firma el acuerdo global definitivo", "Se dan por cerradas todas las discusiones", "Se aplican sanciones por desacuerdo previo", "Cada parte expone su posición e intereses"], ans: 3 }
+            ],
+            3: [
+                { q: "¿Qué dos tipos de personas suelen actuar como modelos creíbles en el modelado?", opts: ["Profesionales de referencia o pares similares", "Personas desconocidas sin vínculo alguno", "Inspectores externos sin trato cotidiano", "Visitantes ocasionales del centro social"], ans: 0 },
+                { q: "¿Qué ocurre en el primer paso del procedimiento de modelado?", opts: ["Se retira el refuerzo de forma definitiva", "Se presenta la conducta que se quiere lograr", "Se evalúa la generalización tras un mes", "Se corrigen los fallos mediante castigos"], ans: 1 },
+                { q: "¿En qué ámbitos se utiliza muy frecuentemente la técnica del moldeado?", opts: ["En contabilidad y gestión administrativa", "En archivo documental y control de stock", "En rehabilitación motora y educación especial", "En mantenimiento técnico de instalaciones"], ans: 2 },
+                { q: "¿Qué apoyos suelen acompañar al moldeado para instaurar una conducta difícil?", opts: ["Extinción, coste de respuesta y sanciones", "Aislamiento, silencio y retirada de ocio", "Mediación externa y buzón de sugerencias", "Refuerzos, modelado, instigadores y guía"], ans: 3 },
+                { q: "¿Con qué actividad cotidiana ejemplifica el temario el uso de la guía física?", opts: ["Agarrar de la mano ante miedo a las alturas", "Ordenar fichas de colores por tamaño", "Escribir una carta formal de reclamación", "Contar monedas para pagar en una tienda"], ans: 0 },
+                { q: "¿Qué tareas cotidianas sirven como ejemplo de aplicación del encadenamiento?", opts: ["Discutir normas en una asamblea grupal", "Vestirse, comer o realizar el aseo diario", "Controlar un ataque de ira en el comedor", "Negociar turnos de televisión en la sala"], ans: 1 },
+                { q: "¿Qué se hace en la segunda fase de aplicación del encadenamiento?", opts: ["Se elimina la primera subconducta del plan", "Se premia únicamente el resultado final", "Se secuencian instrucciones según capacidad", "Se aplican sanciones por lentitud al actuar"], ans: 2 },
+                { q: "¿Por qué la disciplina punitiva puede resultar contraproducente a medio plazo?", opts: ["Porque exige demasiada empatía profesional", "Porque elimina cualquier límite de convivencia", "Porque acelera demasiado el aprendizaje motor", "Porque genera habituación o atenta derechos"], ans: 3 },
+                { q: "¿Qué aporta la disciplina positiva respecto a la conducta inadecuada del usuario?", opts: ["Argumentos sobre su inadecuación y ventajas", "Silencio absoluto sin explicación alguna", "Retirada definitiva de todo apoyo técnico", "Sanciones ejemplarizantes ante el grupo"], ans: 0 },
+                { q: "¿Qué se retira exactamente al aplicar la técnica del coste de respuesta?", opts: ["Una tarea doméstica pesada o aburrida", "Elogios, caprichos o actividades gratas", "La presencia de instigadores visuales", "El derecho a recibir atención sanitaria"], ans: 1 },
+                { q: "¿Qué condición es clave para que la extinción funcione adecuadamente?", opts: ["Explicar el enfado con un sermón largo", "Aplicar un castigo físico de baja intensidad", "No prestar atención alguna a la conducta", "Reforzar la conducta cada tres repeticiones"], ans: 2 },
+                { q: "¿Qué emociones se acompañan en el tiempo fuera positivo según el temario?", opts: ["Euforia, alegría y entusiasmo excesivo", "Sorpresa, curiosidad e interés por jugar", "Calma, serenidad y bienestar emocional", "Ansiedad, rabia, tristeza o frustración"], ans: 3 },
+                { q: "¿Cómo debe administrarse la recompensa en el refuerzo de conductas incompatibles?", opts: ["De forma continuada a la conducta adecuada", "Solo una vez al finalizar toda la semana", "Antes de que aparezca ninguna conducta", "Alternando premios y castigos al azar"], ans: 0 },
+                { q: "¿Qué corresponde a la 'práctica positiva' en el ejemplo de tirar la bandeja?", opts: ["Limpiar y recoger los restos del suelo", "Volver a cogerla y actuar correctamente", "Permanecer sentado sin comer ese día", "Pedir disculpas por escrito a cocina"], ans: 1 },
+                { q: "¿Qué efecto tiene la gestión positiva de los conflictos en el grupo?", opts: ["Aumenta la desconfianza entre usuarios", "Elimina cualquier diferencia de opinión", "Mejora la cohesión social entre personas", "Sustituye la necesidad de comunicación"], ans: 2 },
+                { q: "¿Qué reacciones pueden aparecer en domiciliaria por pérdida de autodeterminación?", opts: ["Entusiasmo constante ante cualquier cambio", "Mayor iniciativa para tareas complejas", "Aceptación pasiva sin ninguna queja", "Inhibición, quejas o respuestas agresivas"], ans: 3 },
+                { q: "¿Por qué el entorno residencial supone un factor estresante en el ingreso?", opts: ["Porque es un espacio artificial y no natural", "Porque carece de horarios y normas claras", "Porque impide el contacto con profesionales", "Porque obliga a vivir en completa soledad"], ans: 0 },
+                { q: "¿Qué papel cumple el buzón de quejas y sugerencias en centros residenciales?", opts: ["Sustituye la atención directa del equipo", "Ayuda a prevenir y canalizar conflictos", "Sirve para sancionar conductas disruptivas", "Limita la comunicación con las familias"], ans: 1 },
+                { q: "¿Cómo logran acuerdos las partes durante un proceso de negociación?", opts: ["Esperando la sentencia de un mediador", "Manteniendo intactas todas sus exigencias", "Modificando parte de sus demandas iniciales", "Evitando hablar directamente del problema"], ans: 2 },
+                { q: "¿En qué consiste la habilidad de 'interrogación' en gestión de conflictos?", opts: ["En someter a juicio al usuario implicado", "En exigir confesiones rápidas ante el grupo", "En cerrar el diálogo con preguntas retóricas", "En buscar respuestas que aclaren la situación"], ans: 3 }
+            ],
+            4: [
+                { q: "¿Qué ocurre en el segundo paso del procedimiento del modelado?", opts: ["El modelo ejecuta y muestra la conducta", "El usuario recibe el alta del programa", "Se eliminan todos los refuerzos sociales", "Se descomponen las tareas por escrito"], ans: 0 },
+                { q: "¿Qué papel tiene el ensayo en la cuarta fase del modelado?", opts: ["Comprobar qué castigo resulta más eficaz", "Consolidar la conducta deseada mediante práctica", "Sustituir al modelo por instrucciones escritas", "Detectar errores para retirar privilegios"], ans: 1 },
+                { q: "¿Qué requiere definir previamente el moldeado antes de iniciar los refuerzos?", opts: ["El número de sanciones por cada fallo", "El listado de conflictos del último mes", "La conducta meta que se quiere instaurar", "El espacio de aislamiento para el usuario"], ans: 2 },
+                { q: "¿Qué rasgo define a los instigadores o incitadores frente a la guía física?", opts: ["Siempre requieren contacto corporal directo", "Solo se utilizan cuando falla la extinción", "Se mantienen fijos durante toda la vida", "Son ayudas verbales, gestuales o visuales"], ans: 3 },
+                { q: "¿Con qué puede combinarse la guía física durante la rehabilitación motora?", opts: ["Con instrucciones verbales de apoyo", "Con aislamiento en una sala silenciosa", "Con retirada de actividades gratificantes", "Con ignorar los intentos del usuario"], ans: 0 },
+                { q: "¿Qué se entrena durante la tercera fase del encadenamiento?", opts: ["La negociación de normas con el equipo", "Cada subconducta para su correcta ejecución", "La resistencia ante críticas destructivas", "La retirada de fichas ante conductas malas"], ans: 1 },
+                { q: "¿Con qué otras técnicas suele complementarse el encadenamiento?", opts: ["Castigo positivo, extinción y aislamiento", "Mediación, negociación y cierre grupal", "Modelado, moldeado, instigadores y refuerzos", "Solo con normas escritas en el tablón"], ans: 2 },
+                { q: "¿Qué efecto negativo evita la disciplina positiva respecto al entorno terapéutico?", opts: ["Que el usuario comprenda las normas", "Que se propongan conductas alternativas", "Que exista acompañamiento emocional", "Que se genere aversión hacia el entorno"], ans: 3 },
+                { q: "¿Por qué se utiliza muy poco el castigo positivo en atención a la dependencia?", opts: ["Porque es punitivo y se limita a casos graves", "Porque requiere demasiados recursos técnicos", "Porque siempre produce alegría en el grupo", "Porque sustituye al refuerzo intermitente"], ans: 0 },
+                { q: "¿En qué se diferencia el coste de respuesta del castigo positivo?", opts: ["El coste de respuesta añade un estímulo duro", "El coste retira algo grato en vez de añadir", "Ambos consisten en ignorar la conducta", "El castigo positivo retira fichas ganadas"], ans: 1 },
+                { q: "¿Por qué la extinción funciona ante conductas reforzadas por atención ajena?", opts: ["Porque sustituye la atención por un regalo", "Porque obliga a repetir la conducta correcta", "Porque suprime el refuerzo que las mantiene", "Porque aplica una recriminación inmediata"], ans: 2 },
+                { q: "¿Qué ocurre en el aislamiento o tiempo fuera tradicional?", opts: ["Se dialoga en calma junto al profesional", "Se premia una conducta incompatible", "Se repara el daño causado en el mobiliario", "Se retira a la persona de algo agradable"], ans: 3 },
+                { q: "¿Qué dos acciones simultáneas exige el refuerzo de conductas incompatibles?", opts: ["Premiar la adecuada y no reforzar la otra", "Castigar la mala y aislar tras la buena", "Ignorar ambas conductas durante un día", "Dar fichas antes y retirarlas después"], ans: 0 },
+                { q: "¿Qué sucede en la tercera fase de la gestión de conflictos ('Búsqueda de opciones')?", opts: ["Se niega la existencia del desacuerdo", "Se buscan alternativas que beneficien a ambos", "Se impone la postura de quien tiene más edad", "Se da por cerrado el acuerdo sin dialogar"], ans: 1 },
+                { q: "¿Qué elementos entran en desacuerdo cuando surge un conflicto según el punto 2.7?", opts: ["Únicamente los horarios de medicación", "Solo el reparto de espacios en el comedor", "Percepciones, intereses, necesidades o valores", "Exclusivamente las normas de higiene diaria"], ans: 2 },
+                { q: "¿Qué actividad domiciliaria suele vivirse con mayor ansiedad al recibir ayuda ajena?", opts: ["La lectura compartida de la prensa diaria", "El riego de plantas en el balcón de casa", "La conversación sobre recuerdos familiares", "Las actividades relacionadas con la higiene"], ans: 3 },
+                { q: "¿Cómo viven muchas personas el cumplimiento de nuevas pautas al entrar en residencia?", opts: ["Como una restricción de su propia libertad", "Como una mejora inmediata de su autonomía", "Como una oportunidad para elegir compañeros", "Como una continuación de su vida en casa"], ans: 0 },
+                { q: "¿Qué reacciones inhibidas pueden darse durante la adaptación a una residencia?", opts: ["Gritos, insultos y resistencia constante", "Apatía y desinterés ante el entorno", "Conductas desafiantes e intentos de fuga", "Quejas continuas sobre todos los servicios"], ans: 1 },
+                { q: "¿Qué función cumple el tercero imparcial en un proceso de mediación?", opts: ["Dictar una sanción obligatoria sin diálogo", "Tomar partido por la persona más vulnerable", "Facilitar que las partes alcancen acuerdos", "Sustituir a las partes en la toma de decisión"], ans: 2 },
+                { q: "¿Qué busca la habilidad de 'implicación' en la gestión de conflictos?", opts: ["Alejar a los afectados del lugar del conflicto", "Evitar que cada parte exponga sus motivos", "Trasladar el problema a otro departamento", "Involucrar a las partes en querer resolverlo"], ans: 3 }
+            ],
+            5: [
+                { q: "¿Qué significa el término 'modelado' según la aclaración del apartado 2.6.2?", opts: ["Imitar una muestra observada en un modelo", "Dar forma mediante aproximaciones sucesivas", "Retirar un objeto grato tras un error", "Dividir una tarea en pasos independientes"], ans: 0 },
+                { q: "¿Qué significa el término 'moldeado' según la nota destacada del temario?", opts: ["Copiar exactamente los gestos de otra persona", "Dar forma mediante aproximaciones sucesivas", "Ignorar conductas mantenidas por atención", "Aislar al usuario tras una conducta agresiva"], ans: 1 },
+                { q: "¿Cuál es el objetivo de retirar progresivamente los instigadores?", opts: ["Evitar que el usuario realice la actividad", "Aumentar la dependencia hacia el profesional", "Lograr que actúe sin depender de la ayuda", "Sustituir la tarea por otra más sencilla"], ans: 2 },
+                { q: "¿Qué condición previa requiere el encadenamiento respecto a las subconductas?", opts: ["Que ninguna subconducta exista previamente", "Que se ejecuten siempre en orden inverso", "Que requieran castigos para consolidarse", "Que ya formen parte del repertorio previo"], ans: 3 },
+                { q: "¿Cuál de estas opciones refleja un principio de la disciplina positiva?", opts: ["Proponer acciones sustitutivas positivas", "Aplicar sanciones severas ante cada fallo", "Evitar explicar por qué algo es inadecuado", "Restar importancia a las emociones ajenas"], ans: 0 },
+                { q: "¿Qué efecto negativo tiene el castigo sobre la relación con el profesional?", opts: ["Incrementa la confianza y la cercanía", "Puede crear aversión hacia quien lo aplica", "Facilita la expresión libre de emociones", "Refuerza la autonomía en las tareas diarias"], ans: 1 },
+                { q: "¿Qué ejemplo corresponde a la técnica del coste de respuesta?", opts: ["Elogiar cada vez que habla con tono suave", "Agarrar de la cintura al subir una escalera", "Retirar una actividad grata tras conducta mala", "Limpiar una mesa tras derramar un vaso"], ans: 2 },
+                { q: "¿Cuándo NO es recomendable aplicar la extinción como única técnica?", opts: ["Cuando la conducta busca llamar la atención", "Cuando el grupo ríe ante una broma pesada", "Cuando hay que retirar atención innecesaria", "Cuando existe riesgo grave como autolesión"], ans: 3 },
+                { q: "¿Qué se busca en el espacio elegido para el tiempo fuera positivo?", opts: ["Un ambiente relajado para hablar y acompañar", "Un lugar aislado sin presencia del técnico", "Un espacio donde cumplir una sanción larga", "Un entorno ruidoso para distraer la atención"], ans: 0 },
+                { q: "¿Por qué es eficaz el refuerzo de conductas incompatibles?", opts: ["Porque impide realizar ambas conductas a la vez", "Porque castiga dos veces la conducta inadecuada", "Porque elimina cualquier tipo de recompensa", "Porque obliga a repetir el error cometido"], ans: 1 },
+                { q: "¿Qué exige la sobrecorrección además de reparar o limpiar lo causado?", opts: ["Permanecer en silencio durante toda la tarde", "Practicar de forma correcta la conducta", "Pagar una multa simbólica con fichas", "Cambiar de grupo de convivencia esa semana"], ans: 2 },
+                { q: "¿Qué periodo residencial suele concentrar más conductas desadaptadas por ingreso?", opts: ["Los años posteriores a la plena integración", "Únicamente los días festivos del calendario", "Solo las salidas programadas al exterior", "El periodo inicial de adaptación al centro"], ans: 3 },
+                { q: "¿Qué debe hacerse tras un conflicto en un centro respecto al profesional de referencia?", opts: ["Informarle y tenerlo en cuenta para prevenir", "Ocultar lo sucedido para evitar preocuparle", "Esperar un mes antes de registrar el hecho", "Evitar comentar el caso con el equipo"], ans: 0 },
+                { q: "¿Cómo suelen resolverse la mayoría de conflictos triviales en atención a la dependencia?", opts: ["Mediante expedientes formales de dirección", "De forma espontánea o con mínima mediación", "Con traslado inmediato a otro centro distinto", "Aplicando aislamiento tradicional prolongado"], ans: 1 },
+                { q: "¿Qué se espera de la otra parte al gestionar cesiones en un conflicto?", opts: ["Que mantenga intactas todas sus demandas", "Que abandone el diálogo sin llegar a cierre", "Que muestre reciprocidad ante la cesión", "Que acepte la derrota sin expresar opinión"], ans: 2 },
+                { q: "¿Qué tipo de cesiones conviene priorizar al negociar un conflicto?", opts: ["Cesiones que anulen los derechos básicos", "Cesiones imposibles de cumplir a corto plazo", "Cesiones unilaterales sin acuerdo previo", "Cesiones de bajo valor cuando sea posible"], ans: 3 },
+                { q: "¿Qué se verifica en la quinta habilidad específica ('Habilidades para el cierre')?", opts: ["Que todas las partes estén de acuerdo", "Que una parte imponga su criterio final", "Que se aplique una sanción ejemplar", "Que no vuelva a hablarse del tema nunca"], ans: 0 },
+                { q: "¿Qué se distingue en la segunda fase de gestión de conflictos entre posición e interés?", opts: ["Posición es el motivo; interés es la sanción", "Posición es lo que quiere; interés el motivo", "Ambos conceptos significan exactamente igual", "Interés es la norma; posición es el castigo"], ans: 1 },
+                { q: "¿Qué actitudes deben aplicarse al escuchar posiciones e intereses en la fase 2?", opts: ["Ironía, distancia y silencio punitivo", "Rapidez, exigencia y juicio inmediato", "Escucha activa y empatía hacia las partes", "Indiferencia y cambio brusco de asunto"], ans: 2 },
+                { q: "¿Cómo debe ser el acuerdo alcanzado en la cuarta fase de gestión de conflictos?", opts: ["Con un claro ganador y un perdedor", "Impuesto sin concesiones por ninguna parte", "Secreto y sin conocimiento de los afectados", "Beneficioso para todos sin perdedores"], ans: 3 }
+            ],
+            6: [
+                { q: "¿Qué ocurre tras la imitación de la conducta por el usuario en el modelado?", opts: ["Se aplican refuerzos positivos tras ejecutarla", "Se suspende cualquier comentario de apoyo", "Se pasa directamente al retiro de ayudas", "Se cambia la conducta meta por otra nueva"], ans: 0 },
+                { q: "¿Qué criterio guía la selección de conductas reforzadas en el moldeado?", opts: ["Reforzar cualquier acción aunque se aleje", "Reforzar de forma selectiva las más cercanas", "Reforzar solo cuando la tarea esté perfecta", "Reforzar antes de que empiece el intento"], ans: 1 },
+                { q: "¿Qué ejemplos de ayudas visuales o gestuales funcionan como instigadores?", opts: ["Sanciones escritas y retirada de premios", "Silencios prolongados y distancia física", "Señales gestuales e imágenes impresas", "Gritos de aviso y recriminación verbal"], ans: 2 },
+                { q: "¿Cuál es la finalidad de la guía física en una función motora?", opts: ["Evitar que la persona mueva las extremidades", "Sustituir el esfuerzo del usuario para siempre", "Sancionar la torpeza durante la actividad", "Desarrollar o rehabilitar el movimiento motor"], ans: 3 },
+                { q: "¿Qué hace el encadenamiento con una conducta compleja como vestirse?", opts: ["La descompone en conductas más sencillas", "La sustituye por una actividad de ocio", "La entrena únicamente mediante observación", "La aplaza hasta dominar otras más difíciles"], ans: 0 },
+                { q: "¿Qué consecuencias negativas puede provocar la disciplina punitiva tradicional?", opts: ["Mejora la motivación y el vínculo afectivo", "Genera rebeldía, baja autoestima o rechazo", "Favorece la autodeterminación en el centro", "Elimina la necesidad de acompañamiento"], ans: 1 },
+                { q: "¿Por qué la disciplina positiva acompaña emocionalmente al corregir?", opts: ["Porque evita poner límites de convivencia", "Porque sustituye las normas por caprichos", "Porque protege la dignidad y orienta el cambio", "Porque impide que el usuario exprese enfado"], ans: 2 },
+                { q: "¿Qué rasgo define al castigo positivo frente a otras técnicas de reducción?", opts: ["Se aplica siempre en despistes cotidianos", "Consiste en retirar un objeto agradable", "Se basa en ignorar la conducta inadecuada", "Es punitivo y se reserva a casos muy graves"], ans: 3 },
+                { q: "¿Qué se busca al retirar elogios o caprichos en el coste de respuesta?", opts: ["Reducir la frecuencia de conducta inadecuada", "Aumentar la dependencia hacia el profesional", "Fomentar el contagio emocional en el grupo", "Sustituir el diálogo por sanciones físicas"], ans: 0 },
+                { q: "¿Qué ocurre si se refuerza inadvertidamente con risas una conducta inadaptada?", opts: ["La conducta tiende a extinguirse sola", "La conducta se mantiene y puede aumentar", "Se desarrolla una conducta incompatible", "Se resuelve el conflicto de forma espontánea"], ans: 1 },
+                { q: "¿Quiénes participan conjuntamente en la retirada del tiempo fuera positivo?", opts: ["Solo el director del centro y la familia", "Dos usuarios sin presencia profesional", "La persona usuaria y el profesional juntos", "Únicamente el personal de vigilancia"], ans: 2 },
+                { q: "¿Qué requisito debe cumplir la conducta premiada en el refuerzo incompatible?", opts: ["Poder realizarse a la vez que la inadecuada", "Ser más difícil que la conducta sancionada", "Aplicarse solo cuando el usuario esté solo", "Ser incompatible con la que se quiere quitar"], ans: 3 },
+                { q: "¿Cuál es el orden lógico de los dos componentes de la sobrecorrección?", opts: ["Primero restitución y luego práctica positiva", "Primero práctica positiva y luego aislamiento", "Primero castigo físico y luego extinción", "Primero retirada de fichas y luego silencio"], ans: 0 },
+                { q: "¿Qué ocurre en atención domiciliaria aunque el usuario esté en su medio natural?", opts: ["Desaparece cualquier motivo de conflicto", "Puede sentir invasión y pérdida de control", "Acepta siempre con agrado toda ayuda externa", "No necesita opinar sobre su propio cuidado"], ans: 1 },
+                { q: "¿Por qué el ingreso residencial puede vivirse como privación de libertad?", opts: ["Porque permite elegir todas las normas", "Porque mantiene intacta su red de amigos", "Porque pierde control sobre su ambiente diario", "Porque elimina cualquier cambio de rutina"], ans: 2 },
+                { q: "¿Qué medida organizativa ayuda a canalizar quejas en una residencia?", opts: ["Suprimir las reuniones con los familiares", "Evitar informar sobre derechos y deberes", "Centralizar decisiones sin escuchar al grupo", "Designar responsables de atención al usuario"], ans: 3 },
+                { q: "¿Cuándo requieren los conflictos vías dialogadas planificadas como mediación?", opts: ["Cuando son conflictos complejos y persistentes", "Cuando son pequeños enfados triviales diarios", "Cuando ambas partes ya están de acuerdo", "Cuando no existe voluntad de dialogar"], ans: 0 },
+                { q: "¿Qué busca la habilidad de 'generar alternativas' en gestión de conflictos?", opts: ["Imponer una única salida sin debate", "Encontrar soluciones que logren acuerdos", "Demostrar quién tuvo la culpa inicial", "Aplazar indefinidamente la conversación"], ans: 1 },
+                { q: "¿Qué ocurre en la primera fase de la gestión de conflictos si no hay voluntad pacífica?", opts: ["Se pasa directamente al acuerdo global", "Se aplica sobrecorrección a ambas partes", "No puede iniciarse una resolución dialogada", "Se resuelve solo mediante cesiones bajas"], ans: 2 },
+                { q: "¿Qué actitud debe mantener el profesional durante todo el proceso de resolución?", opts: ["Severidad distante para marcar jerarquía", "Neutralidad fría sin mostrar empatía", "Prisa por cerrar sin escuchar intereses", "Actitudes positivas que faciliten equidad"], ans: 3 }
+            ]
+        };
+
+        let modeloActivo = null;
+
+        function iniciarModelo(numModelo) {
+            modeloActivo = numModelo;
+            const preguntas = modelosData[numModelo];
+
+            document.getElementById('modelSelection').classList.add('hidden');
+            document.getElementById('examPanel').classList.remove('hidden');
+            document.getElementById('resultBox').classList.add('hidden');
+            document.getElementById('btnBackExamsNav').classList.remove('hidden');
+
+            document.getElementById('pageTitle').textContent = `Modelo ${numModelo} · Examen 16 de diciembre`;
+            document.getElementById('pageSubtitle').textContent = 'Responde las 20 preguntas tipo test (contenidos desde el punto 2.6.2 hasta el final del temario).';
+            document.getElementById('examHeading').textContent = `Modelo ${numModelo} — 20 preguntas tipo test (Apartados 2.6.2 a 2.7.2)`;
+
+            let html = '<h3 class="section-heading">Cuestionario tipo test (20 preguntas · Puntuables)</h3>';
+
+            preguntas.forEach((item, idx) => {
+                html += `<article class="question-box">
+                    <h3>${idx + 1}. ${item.q}</h3>
+                    <div class="options-list">`;
+                item.opts.forEach((opt, oIdx) => {
+                    const letra = String.fromCharCode(65 + oIdx);
+                    html += `<label class="option-label">
+                        <input type="radio" name="test_q_${idx}" value="${oIdx}">
+                        <span><strong>${letra})</strong> ${opt}</span>
+                    </label>`;
+                });
+                html += `</div></article>`;
+            });
+
+            document.getElementById('examForm').innerHTML = html;
+            document.getElementById('examPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function corregirTest() {
+            if (!modeloActivo) return;
+            const preguntasTest = modelosData[modeloActivo];
+            let aciertos = 0;
+            let fallos = 0;
+            let sinResponder = 0;
+            const preguntasFalladas = [];
+
+            preguntasTest.forEach((p, idx) => {
+                const marcada = document.querySelector(`input[name="test_q_${idx}"]:checked`);
+                const letraCorrecta = String.fromCharCode(65 + p.ans);
+                const textoCorrecto = `${letraCorrecta}) ${p.opts[p.ans]}`;
+
+                if (!marcada) {
+                    sinResponder++;
+                } else {
+                    const elegidaIdx = parseInt(marcada.value, 10);
+                    if (elegidaIdx === p.ans) {
+                        aciertos++;
+                    } else {
+                        fallos++;
+                        const letraElegida = String.fromCharCode(65 + elegidaIdx);
+                        preguntasFalladas.push({
+                            numero: idx + 1,
+                            pregunta: p.q,
+                            elegida: `${letraElegida}) ${p.opts[elegidaIdx]}`,
+                            correcta: textoCorrecto
+                        });
+                    }
+                }
+            });
+
+            const totalTest = preguntasTest.length;
+            const notaSobre10 = ((aciertos / totalTest) * 10).toFixed(2);
+
+            const resultBox = document.getElementById('resultBox');
+            document.getElementById('resultTitle').textContent = `Resultado del Modelo ${modeloActivo} · Examen 16 de diciembre`;
+            document.getElementById('resultDetails').innerHTML = `
+                ✅ <strong>Aciertos:</strong> ${aciertos} / ${totalTest}<br>
+                ❌ <strong>Errores:</strong> ${fallos}<br>
+                ⚪ <strong>Sin responder:</strong> ${sinResponder}<br>
+                ⭐ <strong>Calificación:</strong> <strong>${notaSobre10} / 10</strong>
+            `;
+
+            const failuresContainer = document.getElementById('failuresContainer');
+            if (preguntasFalladas.length === 0) {
+                failuresContainer.innerHTML = `
+                    <h3>Revisión de fallos</h3>
+                    <div class="no-failures-msg">¡No has fallado ninguna pregunta respondida en este modelo!</div>
+                `;
+            } else {
+                let fallosHtml = `<h3>Revisión de preguntas falladas (${preguntasFalladas.length})</h3>`;
+                preguntasFalladas.forEach((f) => {
+                    fallosHtml += `
+                        <div class="failure-card">
+                            <div class="failure-question">Pregunta ${f.numero}: ${f.pregunta}</div>
+                            <div class="failure-wrong">❌ Respuesta elegida: ${f.elegida}</div>
+                            <div class="failure-right">✅ Respuesta correcta: ${f.correcta}</div>
+                        </div>
+                    `;
+                });
+                failuresContainer.innerHTML = fallosHtml;
+            }
+
+            resultBox.classList.remove('hidden');
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function volverASelector() {
+            modeloActivo = null;
+            document.getElementById('examPanel').classList.add('hidden');
+            document.getElementById('resultBox').classList.add('hidden');
+            document.getElementById('btnBackExamsNav').classList.add('hidden');
+            document.getElementById('modelSelection').classList.remove('hidden');
+            document.getElementById('pageTitle').textContent = 'Nuevos modelos test · Examen día 16 de diciembre';
+            document.getElementById('pageSubtitle').textContent = 'Elige uno de los 6 modelos de examen (contenidos desde el punto 2.6.2 hasta el final del temario). Cada modelo consta de 20 preguntas tipo test inéditas.';
+        }
+    </script>
+</body>
+</html>
